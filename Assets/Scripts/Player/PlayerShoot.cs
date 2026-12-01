@@ -5,40 +5,49 @@ using UnityEngine.InputSystem;
 
 public class PlayerShoot : MonoBehaviour
 {
-    // [SerializeField] private GameObject bulletPrefab;
-    // [SerializeField] private Transform firePoint;
-    // [SerializeField] private float fireRate = 5f;
 
-    // // spread settings
-    // [SerializeField] private int pelletsPerShot = 1;    // controls amount of projectiles per shot
-    // [SerializeField] private float spreadAngle = 0f;    // controls total angle across spread of projectiles in degrees
-
-    // // ammo settings
-    // [SerializeField] private int magSize = 30;
-    // [SerializeField] private int reserveAmmo = 120;
-    // [SerializeField] private float reloadTime = 1.5f;
-
-    // private int currentAmmo;
-    // private bool isReloading = false;
-    // private float nextFireTime = 0f;
-
-    [SerializeField] private Transform firePoint;
-    [SerializeField] private WeaponData[] weapons;
+    //[SerializeField] private Transform firePoint;
+    [SerializeField] private Weapon[] weapons;
 
     private int currentWeaponIndex = 0;
     private bool isReloading = false;
     private float nextFireTime = 0f;
 
-    private WeaponData currentWeapon => weapons[currentWeaponIndex];
+    private FirstPersonController firstPersonController;
+    private Camera mainCamera;
+
+    private Weapon currentWeaponObject => weapons[currentWeaponIndex];
+    private WeaponData currentWeapon => currentWeaponObject.Data;
+
+    public int CurrentWeaponIndex => currentWeaponIndex;
+
 
     private void Start()
     {
+
+        firstPersonController = GetComponent<FirstPersonController>();
+        mainCamera = Camera.main;
+
+
         if (weapons == null || weapons.Length == 0)
             return;
 
-        foreach (WeaponData weapon in weapons)
+        foreach (Weapon weapon in weapons)
         {
-            weapon.currentAmmo = weapon.magSize;
+            if (weapon == null || weapon.Data == null || weapon.FirePoint == null)
+            {
+                Debug.LogError("Weapon configuration is incomplete.");
+                enabled = false;
+                return;
+            }
+        }
+
+        for (int i = 0; i < weapons.Length; i++)
+        {
+            weapons[i].Data.currentAmmo = weapons[i].Data.magSize;
+
+            // only display start weapon
+            weapons[i].gameObject.SetActive(i == currentWeaponIndex);
         }
     }
 
@@ -89,22 +98,36 @@ public class PlayerShoot : MonoBehaviour
         if (weaponIndex == currentWeaponIndex)
             return;
 
+        // hides previous weapon
+        currentWeaponObject.gameObject.SetActive(false);
+
         currentWeaponIndex = weaponIndex;
+
+        // display new weapon
+        currentWeaponObject.gameObject.SetActive(true);
 
         Debug.Log("Equipped: " + currentWeapon.weaponName);
         Debug.Log("Ammo: " + currentWeapon.currentAmmo + " / " + currentWeapon.reserveAmmo);
     }
 
 
-    // if (Mouse.current.leftButton.isPressed && Time.time >= nextFireTime)
-    // {
-    //     Shoot();
-    //     nextFireTime = Time.time + 1f / fireRate;
-    // }
-
 
     private void Shoot()
     {
+        // use equipped weapons firepoint
+        Transform firePoint = currentWeaponObject.FirePoint;
+
+        Quaternion aimRotation = firePoint.rotation;
+
+        // first person aiming
+        if (firstPersonController != null && firstPersonController.IsFirstPerson && mainCamera != null)
+        {
+            Vector3 targetPoint = mainCamera.transform.position + mainCamera.transform.forward * 50f;
+
+            Vector3 aimDirection = targetPoint - firePoint.position;
+
+            aimRotation = Quaternion.LookRotation(aimDirection);
+        }
 
         for (int i = 0; i < currentWeapon.pelletsPerShot; i++)
         {
@@ -116,7 +139,7 @@ public class PlayerShoot : MonoBehaviour
                 // divides spread equally
             }
 
-            Quaternion bulletRotation = firePoint.rotation * Quaternion.Euler(0f, angle, 0f);   // rotates each bullet horizontally along y-axis
+            Quaternion bulletRotation = aimRotation * Quaternion.Euler(0f, angle, 0f);   // rotates each bullet horizontally along y-axis
 
             Instantiate(currentWeapon.bulletPrefab, firePoint.position, bulletRotation);
         }

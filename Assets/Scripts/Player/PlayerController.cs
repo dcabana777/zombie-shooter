@@ -8,9 +8,12 @@ public class PlayerController : MonoBehaviour
 
     private CharacterController controller;
 
+    private FirstPersonController firstPersonController;
+
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
+        firstPersonController = GetComponent<FirstPersonController>();
 
 
     }
@@ -29,7 +32,18 @@ public class PlayerController : MonoBehaviour
 
         input = Vector2.ClampMagnitude(input, 1f);
 
-        Vector3 movement = new Vector3(input.x, 0f, input.y);
+        Vector3 movement;
+
+        if (firstPersonController != null && firstPersonController.IsFirstPerson)
+        {
+            // first person movement
+            movement = transform.forward * input.y + transform.right * input.x;
+        }
+        else
+        {
+            // top down movement
+            movement = new Vector3(input.x, 0f, input.y);
+        }
 
         controller.Move(movement * moveSpeed * Time.deltaTime);
     }

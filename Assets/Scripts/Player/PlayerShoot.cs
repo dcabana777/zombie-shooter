@@ -110,7 +110,32 @@ public class PlayerShoot : MonoBehaviour
         Debug.Log("Ammo: " + currentWeapon.currentAmmo + " / " + currentWeapon.reserveAmmo);
     }
 
+    public bool AddAmmo()
+    {
+        // Check if reserve ammunition is already full
+        if (currentWeapon.reserveAmmo >= currentWeapon.maxReserveAmmo)
+        {
+            Debug.Log("Reserve ammo is full!");
+            return false;
+        }
 
+        // Calculate how much ammo the player can receive
+        int ammoNeeded = currentWeapon.maxReserveAmmo
+            - currentWeapon.reserveAmmo;
+
+        int ammoAmount = Mathf.Min(currentWeapon.magSize, ammoNeeded);
+
+        // Replenish reserve ammunition
+        currentWeapon.reserveAmmo += ammoAmount;
+
+        Debug.Log("Picked up " + ammoAmount + " ammo for "
+            + currentWeapon.weaponName);
+
+        Debug.Log("Reserve Ammo: " + currentWeapon.reserveAmmo
+            + " / " + currentWeapon.maxReserveAmmo);
+
+        return true;
+    }
 
     private void Shoot()
     {

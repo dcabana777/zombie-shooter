@@ -12,7 +12,18 @@ public class FirstPersonController : MonoBehaviour
     // ADS settings
     [SerializeField] private float normalFOV = 80f;
     [SerializeField] private float adsFOV = 40f;
+    [SerializeField] private float scopeFOV = 20f;
     [SerializeField] private float adsSpeed = 10f;
+
+    [Header("weapon Positioning")]
+    [SerializeField] private Transform weaponHolder;
+    [SerializeField] private Transform firstPersonWeaponPoint;
+    [SerializeField] private Transform rifleADSPoint;
+    [SerializeField] private Transform shotgunADSPoint;
+    [SerializeField] private Transform piercingADSPoint;
+
+    private Vector3 originalWeaponPosition;
+    private Quaternion originalWeaponRotation;
 
     private bool isFirstPerson = false;
     private float verticalRotation = 0f;
@@ -23,6 +34,8 @@ public class FirstPersonController : MonoBehaviour
     private MeshRenderer playerRenderer;
     private Quaternion topDownRotation;
     private float topDownFOV;
+
+    private PlayerShoot playerShoot;
 
     public bool IsFirstPerson => isFirstPerson;
 
@@ -35,6 +48,11 @@ public class FirstPersonController : MonoBehaviour
 
         topDownRotation = mainCamera.transform.rotation;
         topDownFOV = mainCamera.fieldOfView;
+
+        originalWeaponPosition = weaponHolder.localPosition;
+        originalWeaponRotation = weaponHolder.localRotation;
+
+        playerShoot = GetComponent<PlayerShoot>();
     }
 
     private void Update()
@@ -62,8 +80,8 @@ public class FirstPersonController : MonoBehaviour
 
         float sensitivity = isAiming ? adsSensitivity : mouseSensitivity;
 
-        float mouseX = mouseDelta.x * mouseSensitivity;
-        float mouseY = mouseDelta.y * mouseSensitivity;
+        float mouseX = mouseDelta.x * sensitivity;
+        float mouseY = mouseDelta.y * sensitivity;
 
         // horizontal rotation
         transform.Rotate(Vector3.up * mouseX);
@@ -74,16 +92,46 @@ public class FirstPersonController : MonoBehaviour
 
 
     }
+    private Transform GetADSPoint()
+    {
+        switch (playerShoot.CurrentWeaponIndex)
+        {
+            case 0:
+                return rifleADSPoint;
 
+            case 1:
+                return shotgunADSPoint;
+
+            case 2:
+                return piercingADSPoint;
+
+            default:
+                return rifleADSPoint;
+        }
+    }
     private void HandleADS()
     {
         bool isAiming = Mouse.current.rightButton.isPressed;
 
-        float targetFOV = isAiming ? adsFOV : normalFOV;
+        float targetFOV = normalFOV;
 
-        // math.lerp allows smooth transition for ads
-        mainCamera.fieldOfView = Mathf.Lerp(mainCamera.fieldOfView, targetFOV, adsSpeed * Time.deltaTime);
+        if (isAiming)
+        {
+            if (playerShoot.CurrentWeaponIndex == 2)
+            {
+                targetFOV = scopeFOV;
+            }
+            else
+            {
+                targetFOV = adsFOV;
+            }
+        }
 
+        mainCamera.fieldOfView = Mathf.Lerp(
+            mainCamera.fieldOfView,
+            targetFOV,
+            adsSpeed * Time.deltaTime
+        );
     }
 
     private void LateUpdate()
@@ -91,9 +139,34 @@ public class FirstPersonController : MonoBehaviour
         if (!isFirstPerson)
             return;
 
+        // Update camera position and rotation
         mainCamera.transform.position = firstPersonCameraPoint.position;
 
-        mainCamera.transform.rotation = firstPersonCameraPoint.rotation * Quaternion.Euler(verticalRotation, 0f, 0f);
+        mainCamera.transform.rotation = firstPersonCameraPoint.rotation
+            * Quaternion.Euler(verticalRotation, 0f, 0f);
+
+        // Check if player is aiming
+        bool isAiming = Mouse.current != null &&
+            Mouse.current.rightButton.isPressed;
+
+        // Select weapon position
+        Transform targetPoint = isAiming
+            ? GetADSPoint()
+            : firstPersonWeaponPoint;
+
+        // Smooth weapon movement relative to camera
+        Vector3 targetPosition = mainCamera.transform.TransformPoint(
+            targetPoint.localPosition);
+
+        weaponHolder.position = Vector3.Lerp(
+            weaponHolder.position,
+            targetPosition,
+            adsSpeed * Time.deltaTime
+        );
+
+        // Match weapon rotation to camera
+        weaponHolder.rotation = mainCamera.transform.rotation
+            * targetPoint.localRotation;
     }
 
     private void ToggleView()
@@ -109,6 +182,8 @@ public class FirstPersonController : MonoBehaviour
 
             // hides players body
             playerRenderer.enabled = false;
+
+
 
             // moves camera to first person
             verticalRotation = 0f;
@@ -131,6 +206,10 @@ public class FirstPersonController : MonoBehaviour
 
             // shows players body
             playerRenderer.enabled = true;
+
+            // Restore og weapon position and rotation
+            weaponHolder.localPosition = originalWeaponPosition;
+            weaponHolder.localRotation = originalWeaponRotation;
 
             // restores camera settings
             mainCamera.transform.rotation = topDownRotation;

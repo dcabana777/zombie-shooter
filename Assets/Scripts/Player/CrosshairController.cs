@@ -73,9 +73,16 @@ public class CrosshairController : MonoBehaviour
 
         bool isFirstPerson = firstPersonController.IsFirstPerson;
 
-        crosshairRoot.gameObject.SetActive(isFirstPerson);
+        // Check if the player is aiming down sights
+        bool isAiming = Mouse.current != null &&
+                        Mouse.current.rightButton.isPressed;
 
-        if (!isFirstPerson)
+        // Only show crosshair in first-person mode when not aiming
+        bool showCrosshair = isFirstPerson && !isAiming;
+
+        crosshairRoot.gameObject.SetActive(showCrosshair);
+
+        if (!showCrosshair)
             return;
 
         int weaponIndex = playerShoot.CurrentWeaponIndex;
@@ -131,9 +138,7 @@ public class CrosshairController : MonoBehaviour
             if (Mouse.current.leftButton.isPressed)
                 targetGap += 10f;
 
-            // Contract while aiming down sights
-            if (Mouse.current.rightButton.isPressed)
-                targetGap = 4f;
+
         }
 
         currentGap = Mathf.Lerp(

@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 
+[DefaultExecutionOrder(100)]
 public class PlayerShoot : MonoBehaviour
 {
 
@@ -12,6 +13,8 @@ public class PlayerShoot : MonoBehaviour
     private int currentWeaponIndex = 0;
     private bool isReloading = false;
     private float nextFireTime = 0f;
+
+    private bool shootRequested = false;
 
     private FirstPersonController firstPersonController;
     private Camera mainCamera;
@@ -83,8 +86,17 @@ public class PlayerShoot : MonoBehaviour
         // shooting
         if (Mouse.current.leftButton.isPressed && Time.time >= nextFireTime && currentWeapon.currentAmmo > 0)
         {
+            shootRequested = true;
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (shootRequested)
+        {
             Shoot();
             nextFireTime = Time.time + 1f / currentWeapon.fireRate;
+            shootRequested = false;
         }
     }
 

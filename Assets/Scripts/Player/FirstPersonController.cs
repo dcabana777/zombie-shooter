@@ -22,6 +22,8 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] private Transform shotgunADSPoint;
     [SerializeField] private Transform piercingADSPoint;
 
+    [SerializeField] private Transform weaponSocket;
+
     private Vector3 originalWeaponPosition;
     private Quaternion originalWeaponRotation;
 
@@ -31,7 +33,7 @@ public class FirstPersonController : MonoBehaviour
     private Camera mainCamera;
     private CameraFlow cameraFlow;
     private PlayerAim playerAim;
-    private MeshRenderer playerRenderer;
+    [SerializeField] private GameObject playerModel;
     private Quaternion topDownRotation;
     private float topDownFOV;
 
@@ -44,7 +46,6 @@ public class FirstPersonController : MonoBehaviour
         mainCamera = Camera.main;
         cameraFlow = mainCamera.GetComponent<CameraFlow>();
         playerAim = GetComponent<PlayerAim>();
-        playerRenderer = GetComponent<MeshRenderer>();
 
         topDownRotation = mainCamera.transform.rotation;
         topDownFOV = mainCamera.fieldOfView;
@@ -137,7 +138,16 @@ public class FirstPersonController : MonoBehaviour
     private void LateUpdate()
     {
         if (!isFirstPerson)
+        {
+            if (weaponSocket != null)
+            {
+                weaponHolder.position = weaponSocket.position;
+                weaponHolder.rotation = weaponSocket.rotation;
+            }
+
             return;
+        }
+
 
         // Update camera position and rotation
         mainCamera.transform.position = firstPersonCameraPoint.position;
@@ -181,7 +191,7 @@ public class FirstPersonController : MonoBehaviour
             playerAim.enabled = false;
 
             // hides players body
-            playerRenderer.enabled = false;
+            playerModel.SetActive(false);
 
 
 
@@ -205,7 +215,7 @@ public class FirstPersonController : MonoBehaviour
             playerAim.enabled = true;
 
             // shows players body
-            playerRenderer.enabled = true;
+            playerModel.SetActive(true);
 
             // Restore og weapon position and rotation
             weaponHolder.localPosition = originalWeaponPosition;

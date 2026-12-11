@@ -10,6 +10,10 @@ public class PlayerController : MonoBehaviour
 
     private FirstPersonController firstPersonController;
 
+
+
+    [SerializeField] private Animator animator;
+
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -32,6 +36,8 @@ public class PlayerController : MonoBehaviour
 
         input = Vector2.ClampMagnitude(input, 1f);
 
+        bool isMoving = input.sqrMagnitude > 0.01f;
+
         Vector3 movement;
 
         if (firstPersonController != null && firstPersonController.IsFirstPerson)
@@ -46,5 +52,10 @@ public class PlayerController : MonoBehaviour
         }
 
         controller.Move(movement * moveSpeed * Time.deltaTime);
+
+        if (animator != null)
+        {
+            animator.SetBool("IsMoving", isMoving);
+        }
     }
 }

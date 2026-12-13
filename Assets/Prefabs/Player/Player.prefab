@@ -487,6 +487,7 @@ MonoBehaviour:
   - {fileID: 895037245725470680}
   - {fileID: 2820446362104956766}
   - {fileID: 5776050915768443938}
+  muzzleFlashPrefab: {fileID: 3922328061720793153, guid: 84b676035d2f64dcabafd247fdd27e1b, type: 3}
 --- !u!114 &474127028163761464
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -10,6 +10,8 @@ public class PlayerShoot : MonoBehaviour
     //[SerializeField] private Transform firePoint;
     [SerializeField] private Weapon[] weapons;
 
+    [SerializeField] private GameObject muzzleFlashPrefab;
+
     private int currentWeaponIndex = 0;
     private bool isReloading = false;
     private float nextFireTime = 0f;
@@ -154,6 +156,12 @@ public class PlayerShoot : MonoBehaviour
         // use equipped weapons firepoint
         Transform firePoint = currentWeaponObject.FirePoint;
 
+        // spawns muzzle flash at tip of weapon
+        if (muzzleFlashPrefab != null)
+        {
+            Instantiate(muzzleFlashPrefab, firePoint.position, firePoint.rotation);
+        }
+
         Quaternion aimRotation = firePoint.rotation;
 
         // first person aiming
@@ -164,6 +172,27 @@ public class PlayerShoot : MonoBehaviour
             Vector3 aimDirection = targetPoint - firePoint.position;
 
             aimRotation = Quaternion.LookRotation(aimDirection);
+        }
+        // top-down aiming
+        else if (mainCamera != null && Mouse.current != null)
+        {
+            Ray ray = mainCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
+
+            Plane aimPlane = new Plane(Vector3.up, firePoint.position);
+
+            if (aimPlane.Raycast(ray, out float distance))
+            {
+                Vector3 targetPoint = ray.GetPoint(distance);
+
+                Vector3 aimDirection = targetPoint - firePoint.position;
+
+                aimDirection.y = 0f;
+
+                if (aimDirection.sqrMagnitude > 0.0001f)
+                {
+                    aimRotation = Quaternion.LookRotation(aimDirection);
+                }
+            }
         }
 
         for (int i = 0; i < currentWeapon.pelletsPerShot; i++)

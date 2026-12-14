@@ -1,35 +1,37 @@
-
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
 public class Bullet : MonoBehaviour
 {
+    [Header("Movement")]
     [SerializeField] private float speed = 25f;
     [SerializeField] private float lifetime = 3f;
+
+    [Header("Damage")]
     [SerializeField] private int damage = 25;
 
-    // piercing settings
-    [SerializeField] private bool isPiercing = false;   // determines if bullet can pierce enemy
-    [SerializeField] private int maxEnemiesHit = 3; // max number of enemies pierced
+    [Header("Piercing")]
+    [SerializeField] private bool isPiercing = false;
+    [SerializeField] private int maxEnemiesHit = 3;
 
-    private int enemiesHit = 0; // tracks enemies bullet pierced
-
-    private HashSet<ZombieHealth> hitEnemies = new HashSet<ZombieHealth>(); // hashset tracks unique enemies hit
-
+    private readonly HashSet<ZombieHealth> hitEnemies = new();
     private Rigidbody rb;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
     }
+
     private void Start()
     {
-        // moves bullet forwards
         rb.linearVelocity = transform.forward * speed;
-
-        // destroy bullet when done
         Destroy(gameObject, lifetime);
+    }
+
+    public void SetDamage(int newDamage)
+    {
+        damage = Mathf.Max(0, newDamage);
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -51,25 +53,18 @@ public class Bullet : MonoBehaviour
 
         if (zombie != null)
         {
-            // count each zombie only once per bullet
             if (!hitEnemies.Add(zombie))
                 return;
 
             zombie.TakeDamage(damage);
 
             if (!isPiercing || hitEnemies.Count >= maxEnemiesHit)
-            {
                 Destroy(gameObject);
-            }
 
             return;
         }
 
-        // piercing bullets use trigger, so ignore unrelated trigger volumes
-        // destroy when hitting walls or other solid objects
         if (!other.isTrigger)
-        {
             Destroy(gameObject);
-        }
     }
 }

@@ -5,21 +5,17 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private Animator animator;
 
     private CharacterController controller;
-
     private FirstPersonController firstPersonController;
 
-
-
-    [SerializeField] private Animator animator;
+    public float MoveSpeed => moveSpeed;
 
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
         firstPersonController = GetComponent<FirstPersonController>();
-
-
     }
 
     private void Update()
@@ -35,27 +31,23 @@ public class PlayerController : MonoBehaviour
         }
 
         input = Vector2.ClampMagnitude(input, 1f);
-
         bool isMoving = input.sqrMagnitude > 0.01f;
 
         Vector3 movement;
-
         if (firstPersonController != null && firstPersonController.IsFirstPerson)
-        {
-            // first person movement
             movement = transform.forward * input.y + transform.right * input.x;
-        }
         else
-        {
-            // top down movement
             movement = new Vector3(input.x, 0f, input.y);
-        }
 
         controller.Move(movement * moveSpeed * Time.deltaTime);
 
         if (animator != null)
-        {
             animator.SetBool("IsMoving", isMoving);
-        }
+    }
+
+    public void IncreaseMoveSpeed(float fraction)
+    {
+        if (fraction > 0f)
+            moveSpeed *= 1f + fraction;
     }
 }

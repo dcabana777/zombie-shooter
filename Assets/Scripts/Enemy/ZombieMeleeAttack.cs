@@ -6,10 +6,11 @@ using UnityEngine.AI;
 /// Gives a zombie a timed melee attack against the object tagged Player.
 /// The attack works without an animation model. Add an animation later by
 /// replacing the Debug.Log calls with animation triggers.
+/// ZombieStats configures the actual damage, timing, and range per prefab.
 /// </summary>
 public class ZombieMeleeAttack : MonoBehaviour
 {
-    [Header("Attack Settings")]
+    [Header("Fallback Attack Settings (overriden by ZombieStats when present")]
     [SerializeField] private float attackRange = 2f;
     [SerializeField] private int attackDamage = 10;
     [SerializeField] private float windUpTime = 0.75f;
@@ -41,6 +42,14 @@ public class ZombieMeleeAttack : MonoBehaviour
                 target = player.transform;
             }
         }
+    }
+
+    public void Configure(int damage, float windUp, float cooldown, float range)
+    {
+        attackDamage = Mathf.Max(1, damage);
+        windUpTime = Mathf.Max(0.05f, windUp);
+        attackCooldown = Mathf.Max(0.05f, cooldown);
+        attackRange = Mathf.Max(0.1f, range);
     }
 
     private void Update()

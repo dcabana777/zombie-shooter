@@ -9,6 +9,7 @@ public class UpgradeMenuController : MonoBehaviour
     {
         MaxHealth,
         MoveSpeed,
+        MagazineSize,
         AmmoReserves,
         AutomaticFireRate,
         NormalBulletDamage,
@@ -137,6 +138,7 @@ public class UpgradeMenuController : MonoBehaviour
         {
             UpgradeType.MaxHealth,
             UpgradeType.MoveSpeed,
+            UpgradeType.MagazineSize,
             UpgradeType.AmmoReserves,
             UpgradeType.AutomaticFireRate,
             UpgradeType.NormalBulletDamage,
@@ -158,6 +160,7 @@ public class UpgradeMenuController : MonoBehaviour
         {
             UpgradeType.MaxHealth => "MAX HEALTH\n+20% maximum health",
             UpgradeType.MoveSpeed => "MOVE SPEED\n+10% movement speed",
+            UpgradeType.MagazineSize => "MAG SIZE\n+25% magazine size",
             UpgradeType.AmmoReserves => "AMMO RESERVES\n+25% maximum reserve ammo",
             UpgradeType.AutomaticFireRate => "AUTO RIFLE FIRE RATE\n+15% fire rate",
             UpgradeType.NormalBulletDamage => "BULLET DAMAGE\n+20% automatic rifle and shotgun damage",
@@ -188,6 +191,9 @@ public class UpgradeMenuController : MonoBehaviour
                 break;
             case UpgradeType.MoveSpeed:
                 playerController?.IncreaseMoveSpeed(0.10f);
+                break;
+            case UpgradeType.MagazineSize:
+                playerShoot?.IncreaseMaxMagazineSize(0.25f);
                 break;
             case UpgradeType.AmmoReserves:
                 playerShoot?.IncreaseMaxReserveAmmo(0.25f);

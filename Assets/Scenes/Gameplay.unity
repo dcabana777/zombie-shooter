@@ -1425,17 +1425,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6612b90326dc834785c1ea926349141, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnManager
-  zombiePrefab: {fileID: 3482728783301401895, guid: 3bf99e6c81d685248ad90dc2fd10abfe, type: 3}
+  difficultyManager: {fileID: 2066153353}
+  zombiePrefabs:
+  - {fileID: 3482728783301401895, guid: 243267e7d631f8146bb486b67917af50, type: 3}
+  - {fileID: 3482728783301401895, guid: c3b8fc8cb9f1f6641a0254cfb24d43c6, type: 3}
+  - {fileID: 3482728783301401895, guid: 7099286b3092aef4b99d3ae82792558e, type: 3}
+  - {fileID: 3482728783301401895, guid: 2b5a1df07b4c417409b4390db018a45f, type: 3}
   zombieParent: {fileID: 0}
   spawnPoints:
   - {fileID: 1659653875}
   - {fileID: 263196380}
   - {fileID: 359013291}
-  selectionMode: 0
   spawnOnStart: 1
-  spawnInterval: 3
-  maxZombiesAlive: 10
-  totalZombiesToSpawn: 50
+  baseSpawnInterval: 3
+  minimumSpawnInterval: 0.75
+  spawnRateIncreasePerStage: 0.15
+  baseMaxZombiesAlive: 10
+  maxAliveIncreasePerStage: 2
+  baseDispersedCount: 1
+  extraDispersedZombieEveryStages: 3
+  dispersedDelayMin: 0.05
+  dispersedDelayMax: 0.35
+  groupSpawnStartStage: 2
+  baseGroupChance: 0.2
+  groupChanceIncreasePerStage: 0.08
+  maximumGroupChance: 0.75
+  baseGroupSize: 3
+  extraGroupZombieEveryStages: 2
+  groupSpawnDelay: 0.08
+  groupScatterRadius: 1.5
+  multiGroupStartStage: 6
+  extraGroupPointEveryStages: 3
+  maximumGroupPoints: 3
+  heavySpawnStartStage: 4
+  baseHeavyChance: 0.15
+  heavyChanceIncreasePerStage: 0.05
+  maximumHeavyChance: 0.5
+  extraHeavyZombieEveryStages: 4
+  heavySpawnDelay: 0.2
+  bossSpawnStage: 8
 --- !u!4 &260231332
 Transform:
   m_ObjectHideFlags: 0
@@ -8914,6 +8942,57 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2058188229}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2066153352
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2066153354}
+  - component: {fileID: 2066153353}
+  m_Layer: 0
+  m_Name: DifficultyManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2066153353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2066153352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3833cb30382358944a7ce4051112da55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieDifficultyManager
+  secondsPerStage: 40
+  healthIncreasePerStage: 0.12
+  moveSpeedIncreasePerStage: 0.04
+  damageIncreasePerStage: 0.1
+  attackSpeedIncreasePerStage: 0.06
+  maximumMoveSpeedMultiplier: 1.75
+  maximumAttackSpeedMultiplier: 2
+--- !u!4 &2066153354
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2066153352}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 586.30817, y: 246.75763, z: -628.3981}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2144449390
 GameObject:
   m_ObjectHideFlags: 0
@@ -11308,7 +11387,7 @@ MonoBehaviour:
   - {fileID: 8263657461555659185}
   muzzleFlashPrefab: {fileID: 3922328061720793153, guid: 84b676035d2f64dcabafd247fdd27e1b, type: 3}
   normalBulletDamage: 25
-  sniperBulletDamage: 75
+  sniperBulletDamage: 100
 --- !u!1 &3783693190602110307
 GameObject:
   m_ObjectHideFlags: 0
@@ -14358,3 +14437,4 @@ SceneRoots:
   - {fileID: 1891270684}
   - {fileID: 940808078}
   - {fileID: 1056896064}
+  - {fileID: 2066153354}

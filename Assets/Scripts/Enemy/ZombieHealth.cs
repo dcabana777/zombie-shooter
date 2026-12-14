@@ -1,12 +1,11 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 
 public class ZombieHealth : MonoBehaviour
 {
-    [Header("Health")]
+    [Header("Fallback Stats (overriden by ZombieStats when present")]
     [SerializeField] private int maximumHealth = 100;
-
-    [Header("XP Reward")]
     [SerializeField] private int xpReward = 20;
 
     [Header("Death")]
@@ -26,6 +25,8 @@ public class ZombieHealth : MonoBehaviour
     public int MaximumHealth => maximumHealth;
     public bool IsDead => isDead;
 
+    public event Action<ZombieHealth> Died;
+
     private void Awake()
     {
         currentHealth = maximumHealth;
@@ -35,6 +36,16 @@ public class ZombieHealth : MonoBehaviour
         animatorBridge = GetComponent<ZombieAnimatorBridge>();
         lootDrop = GetComponent<EnemyLootDrop>();
         playerProgression = FindAnyObjectByType<PlayerProgression>();
+    }
+
+    public void Configure(int newMaximumHealth, int newXPReward)
+    {
+        if (isDead)
+            return;
+
+        maximumHealth = Mathf.Max(1, newMaximumHealth);
+        currentHealth = maximumHealth;
+        xpReward = Mathf.Max(0, newXPReward);
     }
 
     public void TakeDamage(int damageAmount)
@@ -77,6 +88,7 @@ public class ZombieHealth : MonoBehaviour
         animatorBridge?.TriggerDeath();
         playerProgression?.AddXP(xpReward);
         lootDrop?.DropLoot();
+        Died?.Invoke(this);
 
         Destroy(gameObject, Mathf.Max(0f, destroyDelay));
     }

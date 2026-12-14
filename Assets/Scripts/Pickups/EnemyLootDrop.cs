@@ -12,7 +12,10 @@ public class EnemyLootDrop : MonoBehaviour
 
     private bool hasDroppedLoot = false;
 
-
+    public void SetAmmoDropChance(float chance)
+    {
+        ammoDropChance = Mathf.Clamp01(chance);
+    }
 
     public void DropLoot()
     {

@@ -265,4 +265,21 @@ public class PlayerShoot : MonoBehaviour
             weapon.Data.reserveAmmo = Mathf.Min(newMaximum, weapon.Data.reserveAmmo + increase);
         }
     }
+
+    public void IncreaseMaxMagazineSize(float fraction)
+    {
+        if (weapons == null || fraction <= 0f)
+            return;
+
+        foreach (Weapon weapon in weapons)
+        {
+            if (weapon?.Data == null)
+                continue;
+
+            int oldMaximum = weapon.Data.magSize;
+            int newMaximum = Mathf.Max(oldMaximum + 1, Mathf.CeilToInt(oldMaximum * (1f + fraction)));
+
+            weapon.Data.magSize = newMaximum;
+        }
+    }
 }

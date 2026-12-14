@@ -19,12 +19,16 @@ public class ZombieMeleeAttack : MonoBehaviour
     [SerializeField] private Transform target;
 
     private NavMeshAgent agent;
+    private ZombieHealth health;
+    private ZombieAnimatorBridge animatorBridge;
     private bool isAttacking;
     private float cooldownTimer;
 
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        health = GetComponent<ZombieHealth>();
+        animatorBridge = GetComponent<ZombieAnimatorBridge>();
     }
 
     private void Start()
@@ -41,7 +45,7 @@ public class ZombieMeleeAttack : MonoBehaviour
 
     private void Update()
     {
-        if (target == null || isAttacking)
+        if (target == null || isAttacking || (health != null && health.IsDead))
         {
             return;
         }
@@ -59,15 +63,22 @@ public class ZombieMeleeAttack : MonoBehaviour
     {
         isAttacking = true;
 
-        if (agent != null)
+        if (agent != null && agent.enabled && agent.isOnNavMesh)
         {
             agent.isStopped = true;
         }
 
         FaceTarget();
+        animatorBridge.TriggerAttack();
         Debug.Log($"{name} is winding up a melee attack.", this);
 
         yield return new WaitForSeconds(windUpTime);
+
+        if (health != null && health.IsDead)
+        {
+            isAttacking = false;
+            yield break;
+        }
 
         // Check again so the player can escape during the wind-up.
         if (target != null && Vector3.Distance(transform.position, target.position) <= attackRange)
@@ -79,7 +90,7 @@ public class ZombieMeleeAttack : MonoBehaviour
         cooldownTimer = attackCooldown;
         isAttacking = false;
 
-        if (agent != null && agent.enabled)
+        if (agent != null && agent.enabled && agent.isOnNavMesh)
         {
             agent.isStopped = false;
         }
@@ -99,6 +110,12 @@ public class ZombieMeleeAttack : MonoBehaviour
         {
             transform.forward = direction.normalized;
         }
+    }
+
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+        isAttacking = false;
     }
 
     private void OnDrawGizmosSelected()

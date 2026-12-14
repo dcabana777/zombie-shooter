@@ -10,6 +10,8 @@ public class CrosshairController : MonoBehaviour
 
     private FirstPersonController firstPersonController;
     private PlayerShoot playerShoot;
+    private GameMenuController gameMenuController;
+    private UpgradeMenuController upgradeMenuController;
 
     private RectTransform crosshairRoot;
     private RectTransform top;
@@ -24,6 +26,8 @@ public class CrosshairController : MonoBehaviour
     {
         firstPersonController = GetComponentInParent<FirstPersonController>();
         playerShoot = GetComponentInParent<PlayerShoot>();
+        gameMenuController = FindAnyObjectByType<GameMenuController>();
+        upgradeMenuController = FindAnyObjectByType<UpgradeMenuController>();
 
         // Create crosshair container
         GameObject root = new GameObject("Crosshair", typeof(RectTransform));
@@ -72,10 +76,20 @@ public class CrosshairController : MonoBehaviour
             return;
 
         bool isFirstPerson = firstPersonController.IsFirstPerson;
+        bool menuOpen = gameMenuController != null &&
+                        (gameMenuController.IsPaused || gameMenuController.IsGameOver);
+        menuOpen = menuOpen || (upgradeMenuController != null && upgradeMenuController.IsOpen);
 
-        crosshairRoot.gameObject.SetActive(isFirstPerson);
+        // Check if the player is aiming down sights
+        bool isAiming = Mouse.current != null &&
+                        Mouse.current.rightButton.isPressed;
 
-        if (!isFirstPerson)
+        // Only show crosshair in first-person mode when not aiming
+        bool showCrosshair = isFirstPerson && !isAiming && !menuOpen;
+
+        crosshairRoot.gameObject.SetActive(showCrosshair);
+
+        if (!showCrosshair)
             return;
 
         int weaponIndex = playerShoot.CurrentWeaponIndex;
@@ -131,9 +145,7 @@ public class CrosshairController : MonoBehaviour
             if (Mouse.current.leftButton.isPressed)
                 targetGap += 10f;
 
-            // Contract while aiming down sights
-            if (Mouse.current.rightButton.isPressed)
-                targetGap = 4f;
+
         }
 
         currentGap = Mathf.Lerp(

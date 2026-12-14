@@ -1,71 +1,70 @@
-
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
 public class Bullet : MonoBehaviour
 {
+    [Header("Movement")]
     [SerializeField] private float speed = 25f;
     [SerializeField] private float lifetime = 3f;
 
-    // piercing settings
-    [SerializeField] private bool isPiercing = false;   // determines if bullet can pierce enemy
-    [SerializeField] private int maxEnemiesHit = 3; // max number of enemies pierced
+    [Header("Damage")]
+    [SerializeField] private int damage = 25;
 
-    private int enemiesHit = 0; // tracks enemies bullet pierced
+    [Header("Piercing")]
+    [SerializeField] private bool isPiercing = false;
+    [SerializeField] private int maxEnemiesHit = 3;
 
-    private HashSet<EnemyPathfinding> hitEnemies = new HashSet<EnemyPathfinding>(); // hashset tracks unique enemies hit
-
+    private readonly HashSet<ZombieHealth> hitEnemies = new();
     private Rigidbody rb;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
     }
+
     private void Start()
     {
-        // moves bullet forwards
         rb.linearVelocity = transform.forward * speed;
-
-        // destroy bullet when done
         Destroy(gameObject, lifetime);
+    }
+
+    public void SetDamage(int newDamage)
+    {
+        damage = Mathf.Max(0, newDamage);
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        Destroy(gameObject);
+        HandleHit(collision.collider);
     }
 
     private void OnTriggerEnter(Collider other)
     {
+        HandleHit(other);
+    }
 
-        EnemyPathfinding enemy = other.GetComponentInParent<EnemyPathfinding>();
+    private void HandleHit(Collider other)
+    {
+        if (other == null)
+            return;
 
+        ZombieHealth zombie = other.GetComponentInParent<ZombieHealth>();
 
-        if (isPiercing && enemy != null)
+        if (zombie != null)
         {
-            // counts enemy only once
-            if (hitEnemies.Add(enemy))
-            {
-                enemiesHit++;
-                Debug.Log("Enemies hit: " + enemiesHit);
-            }
+            if (!hitEnemies.Add(zombie))
+                return;
 
-            // destroys after reaching max enemy count
-            if (enemiesHit >= maxEnemiesHit)
-            {
+            zombie.TakeDamage(damage);
+
+            if (!isPiercing || hitEnemies.Count >= maxEnemiesHit)
                 Destroy(gameObject);
-
-            }
 
             return;
         }
 
-        // destroy when hitting walls or other solid objects
         if (!other.isTrigger)
-        {
             Destroy(gameObject);
-        }
     }
-
 }

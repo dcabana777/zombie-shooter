@@ -18,6 +18,7 @@ public class WeaponData
     // ammo settings
     public int magSize = 30;
     public int reserveAmmo = 120;
+    public int maxReserveAmmo = 240;
     public float reloadTime = 1.5f;
 
     // runtime settings

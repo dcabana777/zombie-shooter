@@ -7,6 +7,9 @@ public class PlayerAim : MonoBehaviour
 
     private Camera mainCamera;
 
+    public Vector3 CurrentAimPoint { get; private set; }
+    public bool HasAimPoint { get; private set; }
+
     private void Start()
     {
         mainCamera = Camera.main;
@@ -15,6 +18,8 @@ public class PlayerAim : MonoBehaviour
 
     private void Update()
     {
+        HasAimPoint = false;
+
         if (Mouse.current == null || mainCamera == null)
             return;
 
@@ -26,9 +31,10 @@ public class PlayerAim : MonoBehaviour
 
         if (aimPlane.Raycast(ray, out float distance))
         {
-            Vector3 targetPoint = ray.GetPoint(distance);
+            CurrentAimPoint = ray.GetPoint(distance);
+            HasAimPoint = true;
 
-            Vector3 direction = targetPoint - transform.position;
+            Vector3 direction = CurrentAimPoint - transform.position;
 
             // only rotate horizontally
             direction.y = 0f;
@@ -38,5 +44,11 @@ public class PlayerAim : MonoBehaviour
                 transform.rotation = Quaternion.LookRotation(direction);
             }
         }
+    }
+
+    public bool TryGetAimPoint(out Vector3 aimPoint)
+    {
+        aimPoint = CurrentAimPoint;
+        return HasAimPoint;
     }
 }

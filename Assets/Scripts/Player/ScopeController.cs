@@ -6,6 +6,7 @@ public class ScopeController : MonoBehaviour
 {
     private FirstPersonController firstPersonController;
     private PlayerShoot playerShoot;
+    private GameMenuController gameMenuController;
 
     private RawImage scopeImage;
     private Texture2D scopeTexture;
@@ -19,6 +20,9 @@ public class ScopeController : MonoBehaviour
 
         playerShoot =
             GetComponentInParent<PlayerShoot>();
+
+        gameMenuController =
+            FindAnyObjectByType<GameMenuController>();
 
         scopeImage = gameObject.AddComponent<RawImage>();
         scopeImage.raycastTarget = false;
@@ -80,7 +84,10 @@ public class ScopeController : MonoBehaviour
             Mouse.current == null)
             return;
 
+        bool menuOpen = gameMenuController != null && (gameMenuController.IsPaused || gameMenuController.IsGameOver);
+
         bool isScoped =
+            !menuOpen &&
             firstPersonController.IsFirstPerson &&
             playerShoot.CurrentWeaponIndex == 2 &&
             Mouse.current.rightButton.isPressed;

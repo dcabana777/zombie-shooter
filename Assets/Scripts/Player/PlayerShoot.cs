@@ -25,7 +25,12 @@ public class PlayerShoot : MonoBehaviour
     private WeaponData currentWeapon => currentWeaponObject.Data;
 
     public int CurrentWeaponIndex => currentWeaponIndex;
-
+    public string CurrentWeaponName => currentWeapon != null ? currentWeapon.weaponName : string.Empty;
+    public int CurrentAmmo => currentWeapon != null ? currentWeapon.currentAmmo : 0;
+    public int ReserveAmmo => currentWeapon != null ? currentWeapon.reserveAmmo : 0;
+    public int MagazineSize => currentWeapon != null ? currentWeapon.magSize : 0;
+    public int MaxReserveAmmo => currentWeapon != null ? currentWeapon.maxReserveAmmo : 0;
+    public bool IsReloading => isReloading;
 
     private void Start()
     {

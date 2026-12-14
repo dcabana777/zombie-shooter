@@ -13,8 +13,6 @@ public class Bullet : MonoBehaviour
     [SerializeField] private bool isPiercing = false;   // determines if bullet can pierce enemy
     [SerializeField] private int maxEnemiesHit = 3; // max number of enemies pierced
 
-    private int enemiesHit = 0; // tracks enemies bullet pierced
-
     private HashSet<ZombieHealth> hitEnemies = new HashSet<ZombieHealth>(); // hashset tracks unique enemies hit
 
     private Rigidbody rb;
@@ -30,6 +28,11 @@ public class Bullet : MonoBehaviour
 
         // destroy bullet when done
         Destroy(gameObject, lifetime);
+    }
+
+    public void SetDamage(int newDamage)
+    {
+        damage = Mathf.Max(0, newDamage);
     }
 
     private void OnCollisionEnter(Collision collision)

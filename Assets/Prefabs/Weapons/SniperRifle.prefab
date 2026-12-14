@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 4459502909732264790}
   - component: {fileID: 2838627720559347490}
   m_Layer: 0
-  m_Name: PiercingRifle
+  m_Name: SniperRifle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -78,7 +78,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   weaponData:
-    weaponName: Piercing Rifle
+    weaponName: Sniper Rifle
     bulletPrefab: {fileID: 752482634497567830, guid: c5521e6caff63400e8eb3bed616a7537, type: 3}
     fireRate: 2
     pelletsPerShot: 1

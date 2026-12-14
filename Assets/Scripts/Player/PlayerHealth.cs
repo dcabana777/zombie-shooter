@@ -53,6 +53,25 @@ public class PlayerHealth : MonoBehaviour
         HealthChanged?.Invoke(currentHealth, maximumHealth);
     }
 
+    public void HealPercent(float fraction)
+    {
+        if (fraction <= 0f)
+            return;
+
+        Heal(Mathf.CeilToInt(maximumHealth * fraction));
+    }
+
+    public void IncreaseMaximumHealth(float fraction)
+    {
+        if (isDead || fraction <= 0f)
+            return;
+
+        int increase = Mathf.Max(1, Mathf.CeilToInt(maximumHealth * fraction));
+        maximumHealth += increase;
+        currentHealth += increase;
+        HealthChanged?.Invoke(currentHealth, maximumHealth);
+    }
+
     private void Die()
     {
         if (isDead)

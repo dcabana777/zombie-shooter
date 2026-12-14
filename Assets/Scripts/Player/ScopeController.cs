@@ -6,6 +6,11 @@ public class ScopeController : MonoBehaviour
 {
     private FirstPersonController firstPersonController;
     private PlayerShoot playerShoot;
+<<<<<<< Updated upstream
+=======
+    private GameMenuController gameMenuController;
+    private UpgradeMenuController upgradeMenuController;
+>>>>>>> Stashed changes
 
     private RawImage scopeImage;
     private Texture2D scopeTexture;
@@ -20,6 +25,15 @@ public class ScopeController : MonoBehaviour
         playerShoot =
             GetComponentInParent<PlayerShoot>();
 
+<<<<<<< Updated upstream
+=======
+        gameMenuController =
+            FindAnyObjectByType<GameMenuController>();
+
+        upgradeMenuController =
+            FindAnyObjectByType<UpgradeMenuController>();
+
+>>>>>>> Stashed changes
         scopeImage = gameObject.AddComponent<RawImage>();
         scopeImage.raycastTarget = false;
 
@@ -80,6 +94,12 @@ public class ScopeController : MonoBehaviour
             Mouse.current == null)
             return;
 
+<<<<<<< Updated upstream
+=======
+        bool menuOpen = gameMenuController != null && (gameMenuController.IsPaused || gameMenuController.IsGameOver);
+        menuOpen = menuOpen || (upgradeMenuController != null && upgradeMenuController.IsOpen);
+
+>>>>>>> Stashed changes
         bool isScoped =
             firstPersonController.IsFirstPerson &&
             playerShoot.CurrentWeaponIndex == 2 &&

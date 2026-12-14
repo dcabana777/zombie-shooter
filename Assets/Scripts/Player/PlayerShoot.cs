@@ -12,11 +12,17 @@ public class PlayerShoot : MonoBehaviour
 
     [SerializeField] private GameObject muzzleFlashPrefab;
 
+    [Header("Progression Damage")]
+    [SerializeField] private int normalBulletDamage = 25;
+    [SerializeField] private int sniperBulletDamage = 75;
+
     private int currentWeaponIndex = 0;
     private bool isReloading = false;
     private float nextFireTime = 0f;
 
     private bool shootRequested = false;
+
+    private bool[] unlockedWeapons;
 
     private FirstPersonController firstPersonController;
     private Camera mainCamera;
@@ -25,15 +31,28 @@ public class PlayerShoot : MonoBehaviour
     private WeaponData currentWeapon => currentWeaponObject.Data;
 
     public int CurrentWeaponIndex => currentWeaponIndex;
+<<<<<<< Updated upstream
 
+=======
+    public string CurrentWeaponName => currentWeapon != null ? currentWeapon.weaponName : string.Empty;
+    public int CurrentAmmo => currentWeapon != null ? currentWeapon.currentAmmo : 0;
+    public int ReserveAmmo => currentWeapon != null ? currentWeapon.reserveAmmo : 0;
+    public int MagazineSize => currentWeapon != null ? currentWeapon.magSize : 0;
+    public int MaxReserveAmmo => currentWeapon != null ? currentWeapon.maxReserveAmmo : 0;
+    public bool IsReloading => isReloading;
+    public int NormalBulletDamage => normalBulletDamage;
+    public int SniperBulletDamage => sniperBulletDamage;
+
+    private void Awake()
+    {
+        firstPersonController = GetComponent<FirstPersonController>();
+        mainCamera = Camera.main;
+        EnsureUnlockArray();
+    }
+>>>>>>> Stashed changes
 
     private void Start()
     {
-
-        firstPersonController = GetComponent<FirstPersonController>();
-        mainCamera = Camera.main;
-
-
         if (weapons == null || weapons.Length == 0)
             return;
 
@@ -41,7 +60,7 @@ public class PlayerShoot : MonoBehaviour
         {
             if (weapon == null || weapon.Data == null || weapon.FirePoint == null)
             {
-                Debug.LogError("Weapon configuration is incomplete.");
+                Debug.LogError("Weapon configuration is incomplete.", this);
                 enabled = false;
                 return;
             }
@@ -50,19 +69,14 @@ public class PlayerShoot : MonoBehaviour
         for (int i = 0; i < weapons.Length; i++)
         {
             weapons[i].Data.currentAmmo = weapons[i].Data.magSize;
-
-            // only display start weapon
-            weapons[i].gameObject.SetActive(i == currentWeaponIndex);
+            weapons[i].gameObject.SetActive(i == currentWeaponIndex && IsWeaponUnlocked(i));
         }
     }
 
     // Update is called once per frame
     private void Update()
     {
-        if (Mouse.current == null || Keyboard.current == null)
-            return;
-
-        if (weapons == null || weapons.Length == 0)
+        if (Mouse.current == null || Keyboard.current == null || weapons == null || weapons.Length == 0)
             return;
 
         if (isReloading)
@@ -102,10 +116,44 @@ public class PlayerShoot : MonoBehaviour
         }
     }
 
+    private void EnsureUnlockArray()
+    {
+        if (weapons == null)
+            return;
+
+        if (unlockedWeapons == null || unlockedWeapons.Length != weapons.Length)
+        {
+            unlockedWeapons = new bool[weapons.Length];
+            if (unlockedWeapons.Length > 0)
+                unlockedWeapons[0] = true;
+        }
+    }
+
+    public bool IsWeaponUnlocked(int weaponIndex)
+    {
+        EnsureUnlockArray();
+        return unlockedWeapons != null && weaponIndex >= 0 && weaponIndex < unlockedWeapons.Length && unlockedWeapons[weaponIndex];
+    }
+
+    public bool UnlockWeapon(int weaponIndex)
+    {
+        EnsureUnlockArray();
+
+        if (unlockedWeapons == null || weaponIndex < 0 || weaponIndex >= unlockedWeapons.Length)
+            return false;
+
+        if (unlockedWeapons[weaponIndex])
+            return false;
+
+        unlockedWeapons[weaponIndex] = true;
+        Debug.Log($"Unlocked weapon: {weapons[weaponIndex].Data.weaponName}", this);
+        return true;
+    }
+
     private void SwitchWeapon(int weaponIndex)
     {
         // makes sure weapons actually exist
-        if (weaponIndex < 0 || weaponIndex >= weapons.Length)
+        if (weaponIndex < 0 || weaponIndex >= weapons.Length || !IsWeaponUnlocked(weaponIndex))
             return;
 
         // if already equipped, no switching
@@ -235,5 +283,75 @@ public class PlayerShoot : MonoBehaviour
         Debug.Log("Reload complete! " + currentWeapon.weaponName + " Ammo: " + currentWeapon.currentAmmo + " / " + currentWeapon.reserveAmmo);
     }
 
+    public void IncreaseAutomaticFireRate(float fraction)
+    {
+        if (weapons != null && weapons.Length > 0 && fraction > 0f)
+            weapons[0].Data.fireRate *= 1f + fraction;
+    }
 
+    public void IncreaseShotgunPellets(int amount)
+    {
+        if (weapons != null && weapons.Length > 1 && amount > 0)
+            weapons[1].Data.pelletsPerShot += amount;
+    }
+
+    public void IncreaseNormalBulletDamage(float fraction)
+    {
+        if (fraction > 0f)
+            normalBulletDamage = Mathf.Max(normalBulletDamage + 1, Mathf.CeilToInt(normalBulletDamage * (1f + fraction)));
+    }
+
+    public void IncreaseSniperDamage(float fraction)
+    {
+        if (fraction > 0f)
+            sniperBulletDamage = Mathf.Max(sniperBulletDamage + 1, Mathf.CeilToInt(sniperBulletDamage * (1f + fraction)));
+    }
+
+    public void ReduceReloadTimes(float fraction)
+    {
+        if (weapons == null || fraction <= 0f)
+            return;
+
+        foreach (Weapon weapon in weapons)
+        {
+            if (weapon?.Data != null)
+                weapon.Data.reloadTime = Mathf.Max(0.1f, weapon.Data.reloadTime * (1f - fraction));
+        }
+    }
+
+    public void IncreaseMaxReserveAmmo(float fraction)
+    {
+        if (weapons == null || fraction <= 0f)
+            return;
+
+        foreach (Weapon weapon in weapons)
+        {
+            if (weapon?.Data == null)
+                return;
+
+            int oldMaximum = weapon.Data.maxReserveAmmo;
+            int newMaximum = Mathf.Max(oldMaximum + 1, Mathf.CeilToInt(oldMaximum * (1f + fraction)));
+            int increase = newMaximum - oldMaximum;
+
+            weapon.Data.maxReserveAmmo = newMaximum;
+            weapon.Data.reserveAmmo = Mathf.Min(newMaximum, weapon.Data.reserveAmmo + increase);
+        }
+    }
+
+    public void IncreaseMagazineSize(float fraction)
+    {
+        if (weapons == null || fraction <= 0f)
+            return;
+
+        foreach (Weapon weapon in weapons)
+        {
+            if (weapon?.Data == null)
+                return;
+
+            int oldMaximum = weapon.Data.magSize;
+            int newMaximum = Mathf.Max(oldMaximum + 1, Mathf.CeilToInt(oldMaximum * (1f + fraction)));
+
+            weapon.Data.magSize = newMaximum;
+        }
+    }
 }

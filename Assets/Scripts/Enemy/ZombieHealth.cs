@@ -10,6 +10,9 @@ public class ZombieHealth : MonoBehaviour
     [Header("Health")]
     [SerializeField] private int maximumHealth = 100;
 
+    [Header("XP Reward")]
+    [SerializeField] private int xpReward = 20;
+
     [Header("Death")]
     [SerializeField] private float destroyDelay = 1.5f;
 
@@ -21,6 +24,8 @@ public class ZombieHealth : MonoBehaviour
     private ZombieMeleeAttack meleeAttack;
     private ZombieAnimatorBridge animatorBridge;
     private EnemyLootDrop lootDrop;
+
+    private PlayerProgression playerProgression;
 
     public int CurrentHealth => currentHealth;
     public int MaximumHealth => maximumHealth;
@@ -35,6 +40,8 @@ public class ZombieHealth : MonoBehaviour
         meleeAttack = GetComponent<ZombieMeleeAttack>();
         animatorBridge = GetComponent<ZombieAnimatorBridge>();
         lootDrop = GetComponent<EnemyLootDrop>();
+
+        playerProgression = FindAnyObjectByType<PlayerProgression>();
     }
 
     /// <summary>
@@ -109,6 +116,9 @@ public class ZombieHealth : MonoBehaviour
 
         if (animatorBridge != null)
             animatorBridge.TriggerDeath();
+
+        if (playerProgression != null)
+            playerProgression.AddXP(xpReward);
 
         if (lootDrop != null)
             lootDrop.DropLoot();

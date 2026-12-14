@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour
 
     private FirstPersonController firstPersonController;
 
-
+    public float MoveSpeed => moveSpeed;
 
     [SerializeField] private Animator animator;
 
@@ -57,5 +57,11 @@ public class PlayerController : MonoBehaviour
         {
             animator.SetBool("IsMoving", isMoving);
         }
+    }
+
+    public void IncreaseMovementSpeed(float fraction)
+    {
+        if (fraction > 0f)
+            moveSpeed *= 1f + fraction;
     }
 }

@@ -10,6 +10,7 @@ public class CrosshairController : MonoBehaviour
 
     private FirstPersonController firstPersonController;
     private PlayerShoot playerShoot;
+    private GameMenuController gameMenuController;
 
     private RectTransform crosshairRoot;
     private RectTransform top;
@@ -24,6 +25,7 @@ public class CrosshairController : MonoBehaviour
     {
         firstPersonController = GetComponentInParent<FirstPersonController>();
         playerShoot = GetComponentInParent<PlayerShoot>();
+        gameMenuController = FindAnyObjectByType<GameMenuController>();
 
         // Create crosshair container
         GameObject root = new GameObject("Crosshair", typeof(RectTransform));
@@ -73,12 +75,15 @@ public class CrosshairController : MonoBehaviour
 
         bool isFirstPerson = firstPersonController.IsFirstPerson;
 
+        // check if menu open
+        bool menuOpen = gameMenuController != null && (gameMenuController.IsPaused || gameMenuController.IsGameOver);
+
         // Check if the player is aiming down sights
         bool isAiming = Mouse.current != null &&
                         Mouse.current.rightButton.isPressed;
 
         // Only show crosshair in first-person mode when not aiming
-        bool showCrosshair = isFirstPerson && !isAiming;
+        bool showCrosshair = isFirstPerson && !isAiming && !menuOpen;
 
         crosshairRoot.gameObject.SetActive(showCrosshair);
 

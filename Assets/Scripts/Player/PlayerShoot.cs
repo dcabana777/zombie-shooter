@@ -10,7 +10,7 @@ public class PlayerShoot : MonoBehaviour
 
     [Header("Progression Damage")]
     [SerializeField] private int normalBulletDamage = 25;
-    [SerializeField] private int sniperBulletDamage = 75;
+    [SerializeField] private int sniperBulletDamage = 100;
 
     private int currentWeaponIndex;
     private bool isReloading;
@@ -19,6 +19,7 @@ public class PlayerShoot : MonoBehaviour
     private bool[] unlockedWeapons;
 
     private FirstPersonController firstPersonController;
+    private PlayerAim playerAim;
     private Camera mainCamera;
 
     private Weapon currentWeaponObject => weapons[currentWeaponIndex];
@@ -37,6 +38,7 @@ public class PlayerShoot : MonoBehaviour
     private void Awake()
     {
         firstPersonController = GetComponent<FirstPersonController>();
+        playerAim = GetComponent<PlayerAim>();
         mainCamera = Camera.main;
         EnsureUnlockArray();
     }
@@ -167,26 +169,22 @@ public class PlayerShoot : MonoBehaviour
             Vector3 targetPoint = mainCamera.transform.position + mainCamera.transform.forward * 50f;
             aimRotation = Quaternion.LookRotation(targetPoint - firePoint.position);
         }
-        else if (mainCamera != null && Mouse.current != null)
+        else if (playerAim != null && playerAim.TryGetAimPoint(out Vector3 targetPoint))
         {
-            Ray ray = mainCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
-            Plane aimPlane = new Plane(Vector3.up, firePoint.position);
+            Vector3 aimDirection = targetPoint - firePoint.position;
+            aimDirection.y = 0f;
 
-            if (aimPlane.Raycast(ray, out float distance))
-            {
-                Vector3 aimDirection = ray.GetPoint(distance) - firePoint.position;
-                aimDirection.y = 0f;
-
-                if (aimDirection.sqrMagnitude > 0.0001f)
-                    aimRotation = Quaternion.LookRotation(aimDirection);
-            }
+            if (aimDirection.sqrMagnitude > 0.0001f)
+                aimRotation = Quaternion.LookRotation(aimDirection);
         }
 
-        for (int i = 0; i < currentWeapon.pelletsPerShot; i++)
+        int pelletCount = Mathf.Max(1, currentWeapon.pelletsPerShot);
+
+        for (int i = 0; i < pelletCount; i++)
         {
             float angle = 0f;
-            if (currentWeapon.pelletsPerShot > 1)
-                angle = -currentWeapon.spreadAngle / 2f + (currentWeapon.spreadAngle / (currentWeapon.pelletsPerShot - 1)) * i;
+            if (pelletCount > 1)
+                angle = -currentWeapon.spreadAngle / 2f + (currentWeapon.spreadAngle / (pelletCount - 1)) * i;
 
             Quaternion bulletRotation = aimRotation * Quaternion.Euler(0f, angle, 0f);
             GameObject projectile = Instantiate(currentWeapon.bulletPrefab, firePoint.position, bulletRotation);

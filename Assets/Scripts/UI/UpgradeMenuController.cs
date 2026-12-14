@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -9,8 +10,8 @@ public class UpgradeMenuController : MonoBehaviour
     {
         MaxHealth,
         MoveSpeed,
-        MagazineSize,
         AmmoReserves,
+        MagazineSize,
         AutomaticFireRate,
         NormalBulletDamage,
         ReloadSpeed,
@@ -18,10 +19,36 @@ public class UpgradeMenuController : MonoBehaviour
         SniperDamage
     }
 
+    [Serializable]
+    private class UpgradeDefinition
+    {
+        public bool enabled = true;
+        public UpgradeType type;
+        public string title;
+        [TextArea(1, 3)] public string description;
+
+        [Tooltip("Used by percentage-based upgrades. 0.20 means +20%; reload speed uses 0.15 for 15% faster.")]
+        public float amount = 0.10f;
+
+        [Tooltip("Used by whole-number upgrades such as shotgun pellet count.")]
+        public int integerAmount = 1;
+
+        [Tooltip("-1 = always available, 0 = automatic rifle, 1 = shotgun, 2 = piercing rifle.")]
+        public int requiredWeaponIndex = -1;
+
+        public string DisplayText => string.IsNullOrWhiteSpace(description)
+            ? title
+            : $"{title}\n{description}";
+    }
+
     [Header("UI")]
     [SerializeField] private GameObject upgradePanel;
     [SerializeField] private Button[] choiceButtons = new Button[3];
     [SerializeField] private TMP_Text[] choiceTexts = new TMP_Text[3];
+
+    [Header("Upgrade Pool / Balance")]
+    [Tooltip("These entries control which upgrades can appear and their balance values. New behavior types still require code, but normal tuning no longer does.")]
+    [SerializeField] private List<UpgradeDefinition> upgradeDefinitions = new();
 
     [Header("Player References")]
     [SerializeField] private PlayerProgression progression;
@@ -38,6 +65,23 @@ public class UpgradeMenuController : MonoBehaviour
     private bool firstPersonWasEnabled;
 
     public bool IsOpen => isOpen;
+
+    private void Awake()
+    {
+        EnsureDefaultUpgradeDefinitions();
+    }
+
+    private void Reset()
+    {
+        EnsureDefaultUpgradeDefinitions();
+    }
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        EnsureDefaultUpgradeDefinitions();
+    }
+#endif
 
     private void Start()
     {
@@ -102,11 +146,11 @@ public class UpgradeMenuController : MonoBehaviour
 
     private void GenerateChoices()
     {
-        List<UpgradeType> available = GetAvailableUpgrades();
+        List<UpgradeDefinition> available = GetAvailableUpgrades();
 
         for (int i = available.Count - 1; i > 0; i--)
         {
-            int swapIndex = Random.Range(0, i + 1);
+            int swapIndex = UnityEngine.Random.Range(0, i + 1);
             (available[i], available[swapIndex]) = (available[swapIndex], available[i]);
         }
 
@@ -124,56 +168,38 @@ public class UpgradeMenuController : MonoBehaviour
             if (!active)
                 continue;
 
-            UpgradeType choice = available[i];
+            UpgradeDefinition choice = available[i];
             if (choiceTexts != null && i < choiceTexts.Length && choiceTexts[i] != null)
-                choiceTexts[i].text = GetDescription(choice);
+                choiceTexts[i].text = choice.DisplayText;
 
             choiceButtons[i].onClick.AddListener(() => SelectUpgrade(choice));
         }
     }
 
-    private List<UpgradeType> GetAvailableUpgrades()
+    private List<UpgradeDefinition> GetAvailableUpgrades()
     {
-        List<UpgradeType> upgrades = new()
+        List<UpgradeDefinition> upgrades = new();
+
+        foreach (UpgradeDefinition definition in upgradeDefinitions)
         {
-            UpgradeType.MaxHealth,
-            UpgradeType.MoveSpeed,
-            UpgradeType.MagazineSize,
-            UpgradeType.AmmoReserves,
-            UpgradeType.AutomaticFireRate,
-            UpgradeType.NormalBulletDamage,
-            UpgradeType.ReloadSpeed
-        };
+            if (definition == null || !definition.enabled)
+                continue;
 
-        if (playerShoot != null && playerShoot.IsWeaponUnlocked(1))
-            upgrades.Add(UpgradeType.ShotgunPellets);
+            if (definition.requiredWeaponIndex >= 0)
+            {
+                if (playerShoot == null || !playerShoot.IsWeaponUnlocked(definition.requiredWeaponIndex))
+                    continue;
+            }
 
-        if (playerShoot != null && playerShoot.IsWeaponUnlocked(2))
-            upgrades.Add(UpgradeType.SniperDamage);
+            upgrades.Add(definition);
+        }
 
         return upgrades;
     }
 
-    private string GetDescription(UpgradeType type)
+    private void SelectUpgrade(UpgradeDefinition definition)
     {
-        return type switch
-        {
-            UpgradeType.MaxHealth => "MAX HEALTH\n+20% maximum health",
-            UpgradeType.MoveSpeed => "MOVE SPEED\n+10% movement speed",
-            UpgradeType.MagazineSize => "MAG SIZE\n+25% magazine size",
-            UpgradeType.AmmoReserves => "AMMO RESERVES\n+25% maximum reserve ammo",
-            UpgradeType.AutomaticFireRate => "AUTO RIFLE FIRE RATE\n+15% fire rate",
-            UpgradeType.NormalBulletDamage => "BULLET DAMAGE\n+20% automatic rifle and shotgun damage",
-            UpgradeType.ReloadSpeed => "RELOAD SPEED\n15% faster reloads",
-            UpgradeType.ShotgunPellets => "SHOTGUN PELLETS\n+1 pellet per shot",
-            UpgradeType.SniperDamage => "SNIPER DAMAGE\n+25% piercing rifle damage",
-            _ => type.ToString()
-        };
-    }
-
-    private void SelectUpgrade(UpgradeType type)
-    {
-        ApplyUpgrade(type);
+        ApplyUpgrade(definition);
         progression.ConsumeUpgradeChoice();
 
         if (progression.PendingUpgradeChoices > 0)
@@ -182,36 +208,39 @@ public class UpgradeMenuController : MonoBehaviour
             CloseMenu();
     }
 
-    private void ApplyUpgrade(UpgradeType type)
+    private void ApplyUpgrade(UpgradeDefinition definition)
     {
-        switch (type)
+        float amount = Mathf.Max(0f, definition.amount);
+        int integerAmount = Mathf.Max(1, definition.integerAmount);
+
+        switch (definition.type)
         {
             case UpgradeType.MaxHealth:
-                playerHealth?.IncreaseMaximumHealth(0.20f);
+                playerHealth?.IncreaseMaximumHealth(amount);
                 break;
             case UpgradeType.MoveSpeed:
-                playerController?.IncreaseMoveSpeed(0.10f);
-                break;
-            case UpgradeType.MagazineSize:
-                playerShoot?.IncreaseMaxMagazineSize(0.25f);
+                playerController?.IncreaseMoveSpeed(amount);
                 break;
             case UpgradeType.AmmoReserves:
-                playerShoot?.IncreaseMaxReserveAmmo(0.25f);
+                playerShoot?.IncreaseMaxReserveAmmo(amount);
+                break;
+            case UpgradeType.MagazineSize:
+                playerShoot?.IncreaseMaxMagazineSize(amount);
                 break;
             case UpgradeType.AutomaticFireRate:
-                playerShoot?.IncreaseAutomaticFireRate(0.15f);
+                playerShoot?.IncreaseAutomaticFireRate(amount);
                 break;
             case UpgradeType.NormalBulletDamage:
-                playerShoot?.IncreaseNormalBulletDamage(0.20f);
+                playerShoot?.IncreaseNormalBulletDamage(amount);
                 break;
             case UpgradeType.ReloadSpeed:
-                playerShoot?.ReduceReloadTimes(0.15f);
+                playerShoot?.ReduceReloadTimes(amount);
                 break;
             case UpgradeType.ShotgunPellets:
-                playerShoot?.IncreaseShotgunPellets(1);
+                playerShoot?.IncreaseShotgunPellets(integerAmount);
                 break;
             case UpgradeType.SniperDamage:
-                playerShoot?.IncreaseSniperDamage(0.25f);
+                playerShoot?.IncreaseSniperDamage(amount);
                 break;
         }
     }
@@ -271,5 +300,43 @@ public class UpgradeMenuController : MonoBehaviour
         if (playerAim != null) playerAim.enabled = playerAimWasEnabled;
         if (playerShoot != null) playerShoot.enabled = playerShootWasEnabled;
         if (firstPersonController != null) firstPersonController.enabled = firstPersonWasEnabled;
+    }
+
+    private void EnsureDefaultUpgradeDefinitions()
+    {
+        if (upgradeDefinitions != null && upgradeDefinitions.Count > 0)
+            return;
+
+        upgradeDefinitions = new List<UpgradeDefinition>
+        {
+            Make(UpgradeType.MaxHealth, "MAX HEALTH", "+20% maximum health", 0.20f),
+            Make(UpgradeType.MoveSpeed, "MOVE SPEED", "+10% movement speed", 0.10f),
+            Make(UpgradeType.AmmoReserves, "AMMO RESERVES", "+25% maximum reserve ammo", 0.25f),
+            Make(UpgradeType.MagazineSize, "MAGAZINE SIZE", "+20% magazine capacity", 0.20f),
+            Make(UpgradeType.AutomaticFireRate, "AUTO RIFLE FIRE RATE", "+15% fire rate", 0.15f),
+            Make(UpgradeType.NormalBulletDamage, "BULLET DAMAGE", "+20% automatic rifle and shotgun damage", 0.20f),
+            Make(UpgradeType.ReloadSpeed, "RELOAD SPEED", "15% faster reloads", 0.15f),
+            Make(UpgradeType.ShotgunPellets, "SHOTGUN PELLETS", "+1 pellet per shot", 0f, 1, 1),
+            Make(UpgradeType.SniperDamage, "SNIPER DAMAGE", "+25% piercing rifle damage", 0.25f, 1, 2)
+        };
+    }
+
+    private static UpgradeDefinition Make(
+        UpgradeType type,
+        string title,
+        string description,
+        float amount,
+        int integerAmount = 1,
+        int requiredWeaponIndex = -1)
+    {
+        return new UpgradeDefinition
+        {
+            type = type,
+            title = title,
+            description = description,
+            amount = amount,
+            integerAmount = integerAmount,
+            requiredWeaponIndex = requiredWeaponIndex
+        };
     }
 }

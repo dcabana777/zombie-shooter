@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 4459502909732264790}
   - component: {fileID: 2838627720559347490}
   m_Layer: 0
-  m_Name: PiercingRifle
+  m_Name: SniperRifle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

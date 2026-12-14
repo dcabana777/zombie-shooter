@@ -337,6 +337,7 @@ GameObject:
   - component: {fileID: 3079109721110466379}
   - component: {fileID: 1651083343837338399}
   - component: {fileID: 474127028163761464}
+  - component: {fileID: 377516935466592179}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -514,6 +515,19 @@ MonoBehaviour:
   piercingADSPoint: {fileID: 4593255468462757909}
   weaponSocket: {fileID: 5320559918283019715}
   playerModel: {fileID: 8155862368017868876}
+--- !u!114 &377516935466592179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5556015087067634975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c972083607d79844977dec69dd5d426, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maximumHealth: 100
 --- !u!1 &6012863422296155619
 GameObject:
   m_ObjectHideFlags: 0

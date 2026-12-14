@@ -7,6 +7,7 @@ public class Bullet : MonoBehaviour
 {
     [SerializeField] private float speed = 25f;
     [SerializeField] private float lifetime = 3f;
+    [SerializeField] private int damage = 25;
 
     // piercing settings
     [SerializeField] private bool isPiercing = false;   // determines if bullet can pierce enemy
@@ -14,7 +15,7 @@ public class Bullet : MonoBehaviour
 
     private int enemiesHit = 0; // tracks enemies bullet pierced
 
-    private HashSet<EnemyPathfinding> hitEnemies = new HashSet<EnemyPathfinding>(); // hashset tracks unique enemies hit
+    private HashSet<ZombieHealth> hitEnemies = new HashSet<ZombieHealth>(); // hashset tracks unique enemies hit
 
     private Rigidbody rb;
 
@@ -33,39 +34,42 @@ public class Bullet : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        Destroy(gameObject);
+        HandleHit(collision.collider);
     }
 
     private void OnTriggerEnter(Collider other)
     {
+        HandleHit(other);
+    }
 
-        EnemyPathfinding enemy = other.GetComponentInParent<EnemyPathfinding>();
+    private void HandleHit(Collider other)
+    {
+        if (other == null)
+            return;
 
+        ZombieHealth zombie = other.GetComponentInParent<ZombieHealth>();
 
-        if (isPiercing && enemy != null)
+        if (zombie != null)
         {
-            // counts enemy only once
-            if (hitEnemies.Add(enemy))
-            {
-                enemiesHit++;
-                Debug.Log("Enemies hit: " + enemiesHit);
-            }
+            // count each zombie only once per bullet
+            if (!hitEnemies.Add(zombie))
+                return;
 
-            // destroys after reaching max enemy count
-            if (enemiesHit >= maxEnemiesHit)
+            zombie.TakeDamage(damage);
+
+            if (!isPiercing || hitEnemies.Count >= maxEnemiesHit)
             {
                 Destroy(gameObject);
-
             }
 
             return;
         }
 
+        // piercing bullets use trigger, so ignore unrelated trigger volumes
         // destroy when hitting walls or other solid objects
         if (!other.isTrigger)
         {
             Destroy(gameObject);
         }
     }
-
 }

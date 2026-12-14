@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5215665959664216765}
   - component: {fileID: 4485881579887002514}
   - component: {fileID: 5403808179447349607}
+  - component: {fileID: 7782929207678580934}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -120,6 +121,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ZombieAnimatorBridge
   animator: {fileID: 3728274626867214646}
   agent: {fileID: 1364534317548627876}
+--- !u!114 &7782929207678580934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3482728783301401895}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6de204ce0b7f043759a776786f3a75d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyLootDrop
+  ammoPickupPrefab: {fileID: 6193804459842771255, guid: 173c2cbb7a4694b27b4ace11ee9a67ed, type: 3}
+  ammoDropChance: 0.2
+  dropHeight: 0.5
 --- !u!1 &5790563591602538112
 GameObject:
   m_ObjectHideFlags: 0

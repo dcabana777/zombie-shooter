@@ -1,0 +1,25 @@
+File,Category,DurationSeconds,Description,SuggestedGameTrigger,Loop
+Gun_Fire.wav,Weapons,0.9,Punchy close-range gunfire with tail,PlayerShoot.Shoot,No
+Gun_Reload.wav,Weapons,1.02,Magazine movement and mechanical clacks,PlayerShoot.Reload coroutine,No
+Gun_EmptyClick.wav,Weapons,0.23,Dry mechanical trigger,Fire requested with empty magazine (optional),No
+Bullet_Impact.wav,Weapons,0.54,Body/concrete hybrid hit,Bullet.HandleHit; different material versions can follow,No
+Zombie_IdleGroan.wav,Zombies,2.0,Low uneven breathy monster idle,Loop intermittently while nearby,No
+Zombie_Attack.wav,Zombies,0.77,Snarl plus swipe whoosh,ZombieMeleeAttack start or animation event,No
+Zombie_Hurt.wav,Zombies,0.49,Short strained growl on hit,ZombieHealth.TakeDamage,No
+Zombie_Death.wav,Zombies,1.55,Falling groan and body thud,ZombieHealth.Die / animation event,No
+Bruiser_EntranceRoar.wav,Boss,2.9,Large bass-heavy roar,Boss spawn reveal,No
+Bruiser_HeavyFootsteps.wav,Boss,2.0,Two stomps; cut/slice or trigger individually,Boss foot contact animation events,No
+Bruiser_GroundSmash.wav,Boss,2.45,"Wind-up, massive impact, deep decay",Ground Smash contact frame (align impact at 0.82s),No
+Bruiser_Death.wav,Boss,3.3,Long low groan and collapse,Boss death animation,No
+Player_Footsteps.wav,Player,1.08,"Two footsteps, spaced for walking",Player movement foot contacts,No
+Player_Hurt.wav,Player,0.48,Short damage feedback,PlayerHealth.TakeDamage,No
+Player_Death.wav,Player,1.65,Final breath and fall,PlayerHealth.Died,No
+Ammo_Pickup.wav,Player,0.55,Fast bright pickup chime,AmmoPickup.OnTriggerEnter successful collect,No
+XP_LevelUp.wav,UI,1.1,Ascending original four-note reward,PlayerProgression upgrade available,No
+Upgrade_Select.wav,UI,0.5,Bright confirmation cue,UpgradeMenuController.SelectUpgrade,No
+Button_Click.wav,UI,0.18,Short dry UI tick,Button onClick,No
+Game_Over.wav,UI,2.8,Four descending notes and dark finish,GameMenuController.HandlePlayerDeath,No
+Industrial_Ambience_Loop.wav,Environment,24.0,Industrial electric hum and moving air; 24-second loop,AudioSource loop in gameplay,Yes
+Survival_Tension_Loop.wav,Music,32.0,Original dark minimalist survival cue; 32-second loop,AudioSource loop in Gameplay,Yes
+MainMenu_Dread_Loop.wav,Music,16.0,Original restrained main menu theme; 16-second loop,TitleScreen music,Yes
+Boss_Encounter_Loop.wav,Music,16.0,Original pulsing boss cue; 16-second loop,When boss spawns,Yes

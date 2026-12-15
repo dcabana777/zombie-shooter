@@ -5,14 +5,23 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private Animator animator;
+
+    [Header("Grounding")]
+    [SerializeField] private float gravity = -30f;
+    [SerializeField] private float groundedVelocity = -2f;
+    [SerializeField] private float terminalVelocity = -50f;
 
     private CharacterController controller;
+    private FirstPersonController firstPersonController;
+    private float verticalVelocity;
+
+    public float MoveSpeed => moveSpeed;
 
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
-
-
+        firstPersonController = GetComponent<FirstPersonController>();
     }
 
     private void Update()
@@ -28,9 +37,30 @@ public class PlayerController : MonoBehaviour
         }
 
         input = Vector2.ClampMagnitude(input, 1f);
+        bool isMoving = input.sqrMagnitude > 0.01f;
 
-        Vector3 movement = new Vector3(input.x, 0f, input.y);
+        Vector3 horizontalMovement;
+        if (firstPersonController != null && firstPersonController.IsFirstPerson)
+            horizontalMovement = transform.forward * input.y + transform.right * input.x;
+        else
+            horizontalMovement = new Vector3(input.x, 0f, input.y);
 
-        controller.Move(movement * moveSpeed * Time.deltaTime);
+        if (controller.isGrounded && verticalVelocity < 0f)
+            verticalVelocity = groundedVelocity;
+        else
+            verticalVelocity = Mathf.Min(terminalVelocity, verticalVelocity + gravity * Time.deltaTime);
+
+        Vector3 velocity = horizontalMovement * moveSpeed;
+        velocity.y = verticalVelocity;
+        controller.Move(velocity * Time.deltaTime);
+
+        if (animator != null)
+            animator.SetBool("IsMoving", isMoving);
+    }
+
+    public void IncreaseMoveSpeed(float fraction)
+    {
+        if (fraction > 0f)
+            moveSpeed *= 1f + fraction;
     }
 }

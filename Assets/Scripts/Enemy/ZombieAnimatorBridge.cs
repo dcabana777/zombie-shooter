@@ -76,11 +76,12 @@ public class ZombieAnimatorBridge : MonoBehaviour
             {
                 zombieAudio.PlayFootstep();
 
+                // Never retrigger a multi-step running clip before it has finished.
+                // Single-step clips are shorter than the normal movement cadence,
+                // so they still use the usual 0.4 / 0.8 second pacing.
                 nextFootstepTime = Time.time +
-                    (zombieAudio.UsesCrowdFootstepBudget
-    ? Mathf.Max(speed > 2f ? 0.4f : 0.8f, zombieAudio.CrowdFootstepDuration)
-        + Random.Range(0f, 0.12f)
-    : (speed > 2f ? 0.4f : 0.8f));
+                    Mathf.Max(speed > 2f ? 0.4f : 0.8f, zombieAudio.CrowdFootstepDuration)
+                    + Random.Range(0f, 0.12f);
             }
         }
         else

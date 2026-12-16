@@ -1,0 +1,6 @@
+ZombieShooter — approved audio and new options
+57 alternative WAVs: 27 footsteps, 5 player voices, 4 UI, 3 ammo pickup, 2 handling, 9 gunfire (7 weapon types plus 2 bursts), 7 impacts (2 approved + 5 new).
+The 43 approved clips are preserved byte-for-byte. New gunfire clips are excerpts from openly licensed public MP3 previews converted to WAV; this conversion does not restore lossless quality. MP5 is blank fire, and Uzi live/blank status is unspecified. Impacts are Foley rather than actual bullet strikes.
+Install: copy ONLY the Alternatives folder into the existing SFX folder; no original sound or Unity metadata is replaced. Unity will generate new .meta files. Existing prefab and script assignments remain unchanged. To use alternatives, assign clips in Inspector or implement randomized selection. Audition single shots for per-shot triggers; burst files are for one trigger per burst.
+Credits: SOURCE_MANIFEST.csv and Credits/ must be retained. CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ and CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ require attribution and noting changes. CC0 https://creativecommons.org/publicdomain/zero/1.0/
+No audio was extracted from existing commercial shooter games.

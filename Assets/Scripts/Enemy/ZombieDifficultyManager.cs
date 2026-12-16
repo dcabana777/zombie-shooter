@@ -29,6 +29,12 @@ public class ZombieDifficultyManager : MonoBehaviour
 
     public event Action<int> DifficultyStageChanged;
 
+    private void Awake()
+    {
+        if (RunManager.Instance != null && RunManager.Instance.RunActive)
+            SetElapsedTime(RunManager.Instance.RunDifficultyElapsedTime, false);
+    }
+
     private void Update()
     {
         elapsedTime += Time.deltaTime;
@@ -39,6 +45,16 @@ public class ZombieDifficultyManager : MonoBehaviour
 
         currentStage = newStage;
         DifficultyStageChanged?.Invoke(currentStage);
+    }
+
+    public void SetElapsedTime(float time, bool notifyStageChange = true)
+    {
+        int previousStage = currentStage;
+        elapsedTime = Mathf.Max(0f, time);
+        currentStage = Mathf.Max(0, Mathf.FloorToInt(elapsedTime / secondsPerStage));
+
+        if (notifyStageChange && currentStage != previousStage)
+            DifficultyStageChanged?.Invoke(currentStage);
     }
 
     public ZombieDifficultySnapshot GetSnapshot()

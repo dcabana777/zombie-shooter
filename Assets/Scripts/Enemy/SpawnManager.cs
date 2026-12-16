@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Serialization;
 
 /// <summary>
 /// Endless difficulty-driven zombie spawning.
@@ -54,11 +55,14 @@ public class SpawnManager : MonoBehaviour
     [SerializeField, Min(0f)] private float heavySpawnDelay = 0.20f;
 
     [Header("Boss")]
-    [SerializeField, Min(0)] private int bossSpawnStage = 8;
+    [FormerlySerializedAs("bossSpawnStage")]
+    [Tooltip("How many additional global difficulty stages this map lasts before its boss appears. Difficulty itself persists across maps.")]
+    [SerializeField, Min(0)] private int bossStagesAfterMapStart = 8;
 
     private readonly List<GameObject> activeZombies = new();
     private Coroutine spawnRoutine;
     private bool bossSpawned;
+    private int mapStartStage;
 
     public int ActiveZombieCount
     {
@@ -83,6 +87,8 @@ public class SpawnManager : MonoBehaviour
 
     private void Start()
     {
+        mapStartStage = GetCurrentStage();
+
         if (spawnOnStart)
             BeginSpawning();
     }
@@ -118,7 +124,7 @@ public class SpawnManager : MonoBehaviour
 
             if (activeZombies.Count < maximumAlive)
             {
-                if (!bossSpawned && stage >= bossSpawnStage)
+                if (!bossSpawned && stage >= mapStartStage + bossStagesAfterMapStart)
                     TrySpawnBoss(stage, maximumAlive);
 
                 if (activeZombies.Count < maximumAlive)
@@ -235,7 +241,10 @@ public class SpawnManager : MonoBehaviour
             return;
 
         if (SpawnZombie(bossPrefab, point, groupScatterRadius))
+        {
             bossSpawned = true;
+            GameAudioController.PlayBossMusic();
+        }
     }
 
     private bool SpawnZombie(GameObject prefab, SpawnPoint point, float scatterRadius)

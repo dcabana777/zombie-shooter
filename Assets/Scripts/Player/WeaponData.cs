@@ -21,6 +21,11 @@ public class WeaponData
     public int maxReserveAmmo = 240;
     public float reloadTime = 1.5f;
 
+    [Header("Audio (optional; falls back to GameAudioController)")]
+    public AudioClip[] fireSounds;
+    public AudioClip[] reloadSounds;
+    public AudioClip[] emptyClickSounds;
+
     // runtime settings
     // prevents unity from serializing the runtime ammo count
     [System.NonSerialized] public int currentAmmo;

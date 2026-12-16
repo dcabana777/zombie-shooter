@@ -48,7 +48,7 @@ public class PlayerController : MonoBehaviour
         if (controller.isGrounded && verticalVelocity < 0f)
             verticalVelocity = groundedVelocity;
         else
-            verticalVelocity = Mathf.Min(terminalVelocity, verticalVelocity + gravity * Time.deltaTime);
+            verticalVelocity = Mathf.Max(terminalVelocity, verticalVelocity + gravity * Time.deltaTime);
 
         Vector3 velocity = horizontalMovement * moveSpeed;
         velocity.y = verticalVelocity;
@@ -62,5 +62,20 @@ public class PlayerController : MonoBehaviour
     {
         if (fraction > 0f)
             moveSpeed *= 1f + fraction;
+    }
+
+    public void CaptureRunState(RunManager.PlayerMovementState state)
+    {
+        if (state != null)
+            state.moveSpeed = moveSpeed;
+    }
+
+    public void ApplyRunState(RunManager.PlayerMovementState state)
+    {
+        if (state == null)
+            return;
+
+        moveSpeed = Mathf.Max(0.1f, state.moveSpeed);
+        verticalVelocity = 0f;
     }
 }

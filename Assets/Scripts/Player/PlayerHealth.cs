@@ -36,6 +36,8 @@ public class PlayerHealth : MonoBehaviour
 
         if (currentHealth == 0)
             Die();
+        else
+            GameAudioController.PlayPlayerHurt();
     }
 
     public void Heal(int amount)
@@ -66,12 +68,33 @@ public class PlayerHealth : MonoBehaviour
         HealthChanged?.Invoke(currentHealth, maximumHealth);
     }
 
+    public void CaptureRunState(RunManager.PlayerHealthState state)
+    {
+        if (state == null)
+            return;
+
+        state.currentHealth = currentHealth;
+        state.maximumHealth = maximumHealth;
+    }
+
+    public void ApplyRunState(RunManager.PlayerHealthState state)
+    {
+        if (state == null)
+            return;
+
+        maximumHealth = Mathf.Max(1, state.maximumHealth);
+        currentHealth = Mathf.Clamp(state.currentHealth, 1, maximumHealth);
+        isDead = false;
+        HealthChanged?.Invoke(currentHealth, maximumHealth);
+    }
+
     private void Die()
     {
         if (isDead)
             return;
 
         isDead = true;
+        GameAudioController.PlayPlayerDeath();
         Died?.Invoke();
     }
 }

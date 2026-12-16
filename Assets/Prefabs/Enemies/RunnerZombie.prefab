@@ -111,6 +111,9 @@ MonoBehaviour:
   maximumHealth: 100
   xpReward: 20
   destroyDelay: 1.5
+  deathExplosionEffectPrefab: {fileID: 3922328061720793153, guid: 9ffc4d226a413db45964ebda73b57898, type: 3}
+  deathExplosionEffectOffset: {x: 0, y: 1, z: 0}
+  deathExplosionEffectScale: 1
 --- !u!114 &5403808179447349607
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -279,6 +282,17 @@ MonoBehaviour:
   hurtSound: {fileID: 8300000, guid: 8ed5937bdf60a6744925249e57e66363, type: 3}
   deathSound: {fileID: 8300000, guid: 168685772b134f94aa41e06a6fa2772c, type: 3}
   footstepSound: {fileID: 8300000, guid: 1d530ca0fd4344138685c4d054393079, type: 3}
+  idleVariations: []
+  attackVariations: []
+  hurtVariations: []
+  deathVariations: []
+  footstepVariations:
+  - {fileID: 8300000, guid: 52bcea9420ccc224084d2d9f02bce748, type: 3}
+  - {fileID: 8300000, guid: 425c00a8d2b9ba1459cc5f05c6185bb6, type: 3}
+  - {fileID: 8300000, guid: f93017dfc2bb3e248a4f2da6d50e5ac4, type: 3}
+  - {fileID: 8300000, guid: bef14b370b194594bb2715e1ed6ebe00, type: 3}
+  - {fileID: 8300000, guid: 2a648ebf3c08d7d4e938be3b13830196, type: 3}
+  - {fileID: 8300000, guid: adafc2ceecc7d4441a978f35ef65e185, type: 3}
   limitCrowdFootsteps: 1
 --- !u!1 &5790563591602538112
 GameObject:

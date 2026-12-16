@@ -278,7 +278,8 @@ MonoBehaviour:
   attackSound: {fileID: 8300000, guid: 04fc7c154c3d3a9479c73ef9769297d6, type: 3}
   hurtSound: {fileID: 8300000, guid: 8ed5937bdf60a6744925249e57e66363, type: 3}
   deathSound: {fileID: 8300000, guid: 168685772b134f94aa41e06a6fa2772c, type: 3}
-  footstepSound: {fileID: 8300000, guid: c56b25fba441cb04bbecefcc9cdd237a, type: 3}
+  footstepSound: {fileID: 8300000, guid: 1d530ca0fd4344138685c4d054393079, type: 3}
+  limitCrowdFootsteps: 1
 --- !u!1 &5790563591602538112
 GameObject:
   m_ObjectHideFlags: 0

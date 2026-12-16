@@ -3,11 +3,14 @@ using UnityEngine.InputSystem;
 
 public class FirstPersonController : MonoBehaviour
 {
+    public const string SensitivityPlayerPrefsKey = "LookSensitivityMultiplier";
+
     [SerializeField] private Transform firstPersonCameraPoint;
 
     // camera settings
     [SerializeField] private float mouseSensitivity = 0.15f;
     [SerializeField] private float adsSensitivity = 0.07f;
+    [SerializeField] private float sensitivityMultiplier = 1f;
 
     // ADS settings
     [SerializeField] private float normalFOV = 80f;
@@ -54,6 +57,12 @@ public class FirstPersonController : MonoBehaviour
         originalWeaponRotation = weaponHolder.localRotation;
 
         playerShoot = GetComponent<PlayerShoot>();
+        sensitivityMultiplier = Mathf.Clamp(PlayerPrefs.GetFloat(SensitivityPlayerPrefsKey, 1f), 0.25f, 2f);
+    }
+
+    public void SetSensitivityMultiplier(float value)
+    {
+        sensitivityMultiplier = Mathf.Clamp(value, 0.25f, 2f);
     }
 
     private void Update()
@@ -79,7 +88,7 @@ public class FirstPersonController : MonoBehaviour
 
         bool isAiming = Mouse.current.rightButton.isPressed;
 
-        float sensitivity = isAiming ? adsSensitivity : mouseSensitivity;
+        float sensitivity = (isAiming ? adsSensitivity : mouseSensitivity) * sensitivityMultiplier;
 
         float mouseX = mouseDelta.x * sensitivity;
         float mouseY = mouseDelta.y * sensitivity;

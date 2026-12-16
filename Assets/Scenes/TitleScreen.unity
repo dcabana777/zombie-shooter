@@ -514,11 +514,14 @@ MonoBehaviour:
   gunEmptyClick: {fileID: 0}
   bulletImpact: {fileID: 0}
   playerHurt: {fileID: 0}
+  playerHurtVariations: []
   playerDeath: {fileID: 0}
   ammoPickup: {fileID: 0}
+  ammoPickupVariations: []
   levelUp: {fileID: 0}
   upgradeSelect: {fileID: 0}
   buttonClick: {fileID: 8300000, guid: 70244326551252c4ba42fe5a996cbb20, type: 3}
+  buttonClickVariations: []
   gameOver: {fileID: 0}
 --- !u!4 &960601450
 Transform:

@@ -102,6 +102,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2838627720559347490, guid: 4659745641eb9441abd4fd9480e23dcc, type: 3}
+      propertyPath: weaponData.fireRate
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2838627720559347490, guid: 4659745641eb9441abd4fd9480e23dcc, type: 3}
+      propertyPath: weaponData.reloadTime
+      value: 1.75
+      objectReference: {fileID: 0}
     - target: {fileID: 4459502909732264790, guid: 4659745641eb9441abd4fd9480e23dcc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -30,11 +30,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2838627720559347490, guid: 41a6618f86b6047f499420e9e11f66f3, type: 3}
       propertyPath: weaponData.magSize
-      value: 4
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2838627720559347490, guid: 41a6618f86b6047f499420e9e11f66f3, type: 3}
+      propertyPath: weaponData.fireRate
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2838627720559347490, guid: 41a6618f86b6047f499420e9e11f66f3, type: 3}
       propertyPath: weaponData.reloadTime
-      value: 0.75
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2838627720559347490, guid: 41a6618f86b6047f499420e9e11f66f3, type: 3}
+      propertyPath: weaponData.reserveAmmo
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 2838627720559347490, guid: 41a6618f86b6047f499420e9e11f66f3, type: 3}
+      propertyPath: weaponData.maxReserveAmmo
+      value: 48
       objectReference: {fileID: 0}
     - target: {fileID: 4459502909732264790, guid: 41a6618f86b6047f499420e9e11f66f3, type: 3}
       propertyPath: m_LocalPosition.x

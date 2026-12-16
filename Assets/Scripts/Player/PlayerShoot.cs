@@ -11,6 +11,8 @@ public class PlayerShoot : MonoBehaviour
     [Header("Progression Damage")]
     [SerializeField] private int normalBulletDamage = 25;
     [SerializeField] private int sniperBulletDamage = 100;
+    [Header("Ammo Pickups")]
+    [SerializeField, Range(0.01f, 1f)] private float ammoPickupReserveFraction = 0.25f;
 
     [Header("Special Upgrade Runtime")]
     [SerializeField, Range(0f, 1f)] private float automaticAmmoConservationChance;
@@ -158,7 +160,11 @@ public class PlayerShoot : MonoBehaviour
             return false;
 
         int ammoNeeded = currentWeapon.maxReserveAmmo - currentWeapon.reserveAmmo;
-        int ammoAmount = Mathf.Min(currentWeapon.magSize, ammoNeeded);
+
+        int pickupAmount = Mathf.Max(1, Mathf.CeilToInt(currentWeapon.maxReserveAmmo * ammoPickupReserveFraction));
+
+        int ammoAmount = Mathf.Min(pickupAmount, ammoNeeded);
+
         currentWeapon.reserveAmmo += ammoAmount;
         return true;
     }

@@ -72,6 +72,12 @@ public class UpgradeMenuController : MonoBehaviour
     [SerializeField] private string specialMenuTitle = "CHOOSE A SPECIAL UPGRADE";
     [SerializeField] private Button[] choiceButtons = new Button[3];
     [SerializeField] private TMP_Text[] choiceTexts = new TMP_Text[3];
+    [SerializeField] private GameObject[] selectionIndicators = new GameObject[3];
+    [SerializeField] private Button confirmButton;
+
+    [Header("Input Safety")]
+    [Tooltip("Briefly ignores upgrade-card clicks after the menu opens so the shot that caused a level-up cannot also select an upgrade.")]
+    [SerializeField, Min(0f)] private float selectionInputDelay = 0.20f;
 
     [Header("Normal Upgrade Pool / Balance")]
     [SerializeField] private List<UpgradeDefinition> upgradeDefinitions = new();
@@ -95,6 +101,10 @@ public class UpgradeMenuController : MonoBehaviour
     private bool playerAimWasEnabled;
     private bool playerShootWasEnabled;
     private bool firstPersonWasEnabled;
+
+    private UpgradeDefinition selectedUpgrade;
+    private int selectedChoiceIndex = -1;
+    private float choicesInteractiveAt;
 
     public bool IsOpen => isOpen;
 
@@ -124,6 +134,15 @@ public class UpgradeMenuController : MonoBehaviour
 
         if (upgradePanel != null)
             upgradePanel.SetActive(false);
+
+        if (confirmButton != null)
+        {
+            confirmButton.onClick.RemoveAllListeners();
+            confirmButton.onClick.AddListener(ConfirmSelectedUpgrade);
+            confirmButton.interactable = false;
+        }
+
+        ClearSelection();
 
         if (progression != null)
             progression.UpgradeAvailable += HandleUpgradeAvailable;
@@ -201,6 +220,7 @@ public class UpgradeMenuController : MonoBehaviour
         if (upgradePanel != null)
             upgradePanel.SetActive(true);
 
+        choicesInteractiveAt = Time.unscaledTime + selectionInputDelay;
         GenerateChoices();
     }
 
@@ -244,6 +264,8 @@ public class UpgradeMenuController : MonoBehaviour
         Shuffle(available);
         int count = Mathf.Min(3, available.Count);
 
+        ClearSelection();
+
         for (int i = 0; i < choiceButtons.Length; i++)
         {
             if (choiceButtons[i] == null)
@@ -260,7 +282,8 @@ public class UpgradeMenuController : MonoBehaviour
             if (choiceTexts != null && i < choiceTexts.Length && choiceTexts[i] != null)
                 choiceTexts[i].text = GetDisplayText(choice);
 
-            choiceButtons[i].onClick.AddListener(() => SelectUpgrade(choice));
+            int choiceIndex = i;
+            choiceButtons[i].onClick.AddListener(() => SelectChoice(choice, choiceIndex));
         }
     }
 
@@ -332,8 +355,28 @@ public class UpgradeMenuController : MonoBehaviour
         return $"{text}\nTier {nextTier}/{limit}";
     }
 
-    private void SelectUpgrade(UpgradeDefinition definition)
+    private void SelectChoice(UpgradeDefinition definition, int choiceIndex)
     {
+        // The click that fired the killing shot can still be in progress when the
+        // menu appears. Ignore card clicks for a brief unscaled-time window.
+        if (Time.unscaledTime < choicesInteractiveAt)
+            return;
+
+        selectedUpgrade = definition;
+        selectedChoiceIndex = choiceIndex;
+        UpdateSelectionIndicators();
+
+        if (confirmButton != null)
+            confirmButton.interactable = selectedUpgrade != null;
+    }
+
+    private void ConfirmSelectedUpgrade()
+    {
+        if (selectedUpgrade == null)
+            return;
+
+        UpgradeDefinition definition = selectedUpgrade;
+
         GameAudioController.PlayUpgradeSelect();
         ApplyUpgrade(definition);
 
@@ -351,6 +394,29 @@ public class UpgradeMenuController : MonoBehaviour
         {
             CloseMenu();
             completion?.Invoke();
+        }
+    }
+
+    private void ClearSelection()
+    {
+        selectedUpgrade = null;
+        selectedChoiceIndex = -1;
+
+        if (confirmButton != null)
+            confirmButton.interactable = false;
+
+        UpdateSelectionIndicators();
+    }
+
+    private void UpdateSelectionIndicators()
+    {
+        if (selectionIndicators == null)
+            return;
+
+        for (int i = 0; i < selectionIndicators.Length; i++)
+        {
+            if (selectionIndicators[i] != null)
+                selectionIndicators[i].SetActive(i == selectedChoiceIndex);
         }
     }
 
@@ -444,6 +510,7 @@ public class UpgradeMenuController : MonoBehaviour
     {
         isOpen = false;
         currentChoiceSource = ChoiceSource.None;
+        ClearSelection();
 
         if (upgradePanel != null)
             upgradePanel.SetActive(false);

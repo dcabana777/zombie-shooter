@@ -1,15 +1,22 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
 public class ZombieHealth : MonoBehaviour
 {
-    [Header("Fallback Stats (overriden by ZombieStats when present")]
+    [Header("Fallback Stats (overridden by ZombieStats when present)")]
     [SerializeField] private int maximumHealth = 100;
     [SerializeField] private int xpReward = 20;
 
     [Header("Death")]
     [SerializeField] private float destroyDelay = 1.5f;
+
+    [Header("Special Death VFX")]
+    [Tooltip("Optional particle prefab spawned when Volatile Corpses triggers on this zombie.")]
+    [SerializeField] private GameObject deathExplosionEffectPrefab;
+    [SerializeField] private Vector3 deathExplosionEffectOffset = new Vector3(0f, 1f, 0f);
+    [SerializeField, Min(0.01f)] private float deathExplosionEffectScale = 1f;
 
     private int currentHealth;
     private bool isDead;
@@ -18,7 +25,9 @@ public class ZombieHealth : MonoBehaviour
     private EnemyPathfinding pathfinding;
     private ZombieMeleeAttack meleeAttack;
     private ZombieAnimatorBridge animatorBridge;
+    private ZombieAudio zombieAudio;
     private EnemyLootDrop lootDrop;
+    private ZombieStats zombieStats;
     private PlayerProgression playerProgression;
 
     public int CurrentHealth => currentHealth;
@@ -26,6 +35,7 @@ public class ZombieHealth : MonoBehaviour
     public bool IsDead => isDead;
 
     public event Action<ZombieHealth> Died;
+    public static event Action<ZombieHealth> BossDied;
 
     private void Awake()
     {
@@ -34,7 +44,9 @@ public class ZombieHealth : MonoBehaviour
         pathfinding = GetComponent<EnemyPathfinding>();
         meleeAttack = GetComponent<ZombieMeleeAttack>();
         animatorBridge = GetComponent<ZombieAnimatorBridge>();
+        zombieAudio = GetComponentInChildren<ZombieAudio>(true);
         lootDrop = GetComponent<EnemyLootDrop>();
+        zombieStats = GetComponent<ZombieStats>();
         playerProgression = FindAnyObjectByType<PlayerProgression>();
     }
 
@@ -57,6 +69,8 @@ public class ZombieHealth : MonoBehaviour
 
         if (currentHealth == 0)
             Die();
+        else
+            zombieAudio?.PlayHurt();
     }
 
     private void Die()
@@ -88,8 +102,44 @@ public class ZombieHealth : MonoBehaviour
         animatorBridge?.TriggerDeath();
         playerProgression?.AddXP(xpReward);
         lootDrop?.DropLoot();
+
+        TriggerDeathExplosionIfEnabled();
+
         Died?.Invoke(this);
 
+        if (zombieStats != null && zombieStats.SpawnRole == ZombieSpawnRole.Boss)
+            BossDied?.Invoke(this);
+
         Destroy(gameObject, Mathf.Max(0f, destroyDelay));
+    }
+
+    private void TriggerDeathExplosionIfEnabled()
+    {
+        if (playerProgression == null || !playerProgression.ExplosiveZombieDeaths)
+            return;
+
+        float radius = playerProgression.ZombieExplosionRadius;
+        int damage = playerProgression.ZombieExplosionDamage;
+
+        if (deathExplosionEffectPrefab != null)
+        {
+            GameObject effect = Instantiate(
+                deathExplosionEffectPrefab,
+                transform.position + deathExplosionEffectOffset,
+                Quaternion.identity);
+            effect.transform.localScale *= Mathf.Max(0.01f, deathExplosionEffectScale);
+        }
+
+        Collider[] hits = Physics.OverlapSphere(transform.position, radius);
+        HashSet<ZombieHealth> damaged = new();
+
+        foreach (Collider hit in hits)
+        {
+            ZombieHealth other = hit.GetComponentInParent<ZombieHealth>();
+            if (other == null || other == this || other.IsDead || !damaged.Add(other))
+                continue;
+
+            other.TakeDamage(damage);
+        }
     }
 }

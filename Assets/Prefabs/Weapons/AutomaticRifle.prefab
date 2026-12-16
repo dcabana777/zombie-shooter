@@ -88,6 +88,14 @@ MonoBehaviour:
     reserveAmmo: 120
     maxReserveAmmo: 240
     reloadTime: 1.5
+    fireSounds:
+    - {fileID: 8300000, guid: b363294aae7155d48b098da8a2d6532a, type: 3}
+    - {fileID: 8300000, guid: 06704588394ff4b4ca5e2583261fbc09, type: 3}
+    reloadSounds:
+    - {fileID: 8300000, guid: 7c62046ee071bd8448a4713354f1d3e2, type: 3}
+    - {fileID: 8300000, guid: 4e6a5cf7df501254fb6fb5cfce0b0135, type: 3}
+    emptyClickSounds:
+    - {fileID: 8300000, guid: 0d415d2ff83600341b25943b06f8da05, type: 3}
   firePoint: {fileID: 3108530924867786569}
 --- !u!1 &4468652701163776805
 GameObject:

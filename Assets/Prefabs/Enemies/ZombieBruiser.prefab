@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ZombieBruiser
       objectReference: {fileID: 0}
+    - target: {fileID: 2664098864995057252, guid: 4320462a22a9c9e4ab2603098bd4c296, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d5a005a42ef0e7f4bb1d3d429b4ff0ff, type: 2}
     - target: {fileID: 5866666021909216657, guid: 4320462a22a9c9e4ab2603098bd4c296, type: 3}
       propertyPath: m_Controller
       value: 
@@ -189,4 +193,5 @@ MonoBehaviour:
   attackSound: {fileID: 8300000, guid: d0f76490cda671245b7fc171955d12e0, type: 3}
   hurtSound: {fileID: 8300000, guid: 8ed5937bdf60a6744925249e57e66363, type: 3}
   deathSound: {fileID: 8300000, guid: 6414685fb3a9a0a488f68229bc293eab, type: 3}
-  footstepSound: {fileID: 8300000, guid: 923974e503514d54c99f6770c3644901, type: 3}
+  footstepSound: {fileID: 8300000, guid: 1d530ca0fd4344138685c4d054393079, type: 3}
+  limitCrowdFootsteps: 1

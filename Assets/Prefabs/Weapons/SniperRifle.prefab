@@ -80,13 +80,20 @@ MonoBehaviour:
   weaponData:
     weaponName: Sniper Rifle
     bulletPrefab: {fileID: 752482634497567830, guid: c5521e6caff63400e8eb3bed616a7537, type: 3}
-    fireRate: 2
+    fireRate: 1
     pelletsPerShot: 1
     spreadAngle: 0
-    magSize: 10
+    magSize: 7
     reserveAmmo: 40
-    maxReserveAmmo: 80
+    maxReserveAmmo: 60
     reloadTime: 2
+    fireSounds:
+    - {fileID: 8300000, guid: 4fe81300598092c43b652b733654ef5e, type: 3}
+    reloadSounds:
+    - {fileID: 8300000, guid: 7c62046ee071bd8448a4713354f1d3e2, type: 3}
+    - {fileID: 8300000, guid: 4e6a5cf7df501254fb6fb5cfce0b0135, type: 3}
+    emptyClickSounds:
+    - {fileID: 8300000, guid: 0d415d2ff83600341b25943b06f8da05, type: 3}
   firePoint: {fileID: 1743037877322522857}
 --- !u!1 &4468652701163776805
 GameObject:

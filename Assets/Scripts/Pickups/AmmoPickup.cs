@@ -20,6 +20,7 @@ public class AmmoPickup : MonoBehaviour
         if (playerShoot != null && playerShoot.AddAmmo())
         {
             collected = true;
+            GameAudioController.PlayAmmoPickup();
 
             Destroy(gameObject);
         }

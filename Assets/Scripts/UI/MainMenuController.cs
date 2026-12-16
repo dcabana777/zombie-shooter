@@ -6,16 +6,22 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public class MainMenuController : MonoBehaviour
 {
-    [SerializeField] private string gameplaySceneName = "Gameplay";
+    [SerializeField] private string fallbackGameplaySceneName = "Gameplay";
 
     public void PlayGame()
     {
+        GameAudioController.PlayButtonClick();
         Time.timeScale = 1f;
-        SceneManager.LoadScene(gameplaySceneName);
+
+        if (RunManager.Instance != null)
+            RunManager.Instance.BeginNewRun();
+        else
+            SceneManager.LoadScene(fallbackGameplaySceneName);
     }
 
     public void QuitGame()
     {
+        GameAudioController.PlayButtonClick();
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else

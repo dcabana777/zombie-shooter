@@ -34,6 +34,12 @@ public class Bullet : MonoBehaviour
         damage = Mathf.Max(0, newDamage);
     }
 
+    public void SetPiercing(int totalEnemiesHit)
+    {
+        maxEnemiesHit = Mathf.Max(1, totalEnemiesHit);
+        isPiercing = maxEnemiesHit > 1;
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
         HandleHit(collision.collider);
@@ -65,6 +71,9 @@ public class Bullet : MonoBehaviour
         }
 
         if (!other.isTrigger)
+        {
+            GameAudioController.PlayBulletImpact();
             Destroy(gameObject);
+        }
     }
 }

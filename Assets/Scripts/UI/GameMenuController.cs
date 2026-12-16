@@ -94,6 +94,8 @@ public class GameMenuController : MonoBehaviour
         if (!isPaused || isGameOver)
             return;
 
+        GameAudioController.PlayButtonClick();
+
         isPaused = false;
         Time.timeScale = 1f;
         if (pausePanel != null) pausePanel.SetActive(false);
@@ -103,18 +105,26 @@ public class GameMenuController : MonoBehaviour
 
     public void RestartGame()
     {
+        GameAudioController.PlayButtonClick();
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+
+        if (RunManager.Instance != null)
+            RunManager.Instance.BeginNewRun();
+        else
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void ReturnToTitle()
     {
+        GameAudioController.PlayButtonClick();
         Time.timeScale = 1f;
+        RunManager.Instance?.EndRun();
         SceneManager.LoadScene(titleSceneName);
     }
 
     public void QuitGame()
     {
+        GameAudioController.PlayButtonClick();
         Time.timeScale = 1f;
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
@@ -135,6 +145,7 @@ public class GameMenuController : MonoBehaviour
 
         isPaused = false;
         isGameOver = true;
+        GameAudioController.PlayGameOver();
         Time.timeScale = 0f;
         SetMenuCursor();
 

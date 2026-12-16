@@ -1,0 +1,1 @@
+Expanded archive: all original V2 files are byte-for-byte unchanged. New and approved alternatives are in SFX/Alternatives. See SFX/Alternatives/README_Alternatives.txt and SOURCE_MANIFEST.csv. If V2 is already installed, copy only Alternatives into its SFX folder.

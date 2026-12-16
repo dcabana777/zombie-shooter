@@ -1,0 +1,23 @@
+Replacement path,Seconds,Sample rate,Bit depth,Channels,Source author,Source page,License,Source filename,Edits / intended use
+SFX/Weapons/Gun_Fire.wav,0.68,44100,16,Mono,Tabasco,https://opengameart.org/content/gunshot-sounds,CC0 1.0,sks.wav 0.37–1.05s,"Single recorded rifle shot; trimmed, high-pass, leveled; generic rifle, not AK recording"
+SFX/Weapons/Gun_Reload.wav,1.316,44100,16,Mono,SpringySpringo,https://opengameart.org/content/gun-reload-sounds,CC0 1.0,assaultriflereload1_0.wav,Recorded airsoft reload foley; trim
+SFX/Weapons/Gun_EmptyClick.wav,0.318,44100,16,Mono,pauliuw,https://opengameart.org/content/gun-reload-lock-or-click-sound,CC0 1.0,gun_reload_lock_or_click_sound.mp3,Mechanical click; trim
+SFX/Weapons/Bullet_Impact.wav,0.68,44100,16,Mono,bart (OpenGameArt),https://opengameart.org/content/metal-clang-sounds,CC0 1.0,clang - Marker #3.wav,Recorded metal clang pitched upward and bandpassed; reinforced inharmonic ringing modes; short bright ricochet-style metal ping
+SFX/Player/Player_Footsteps.wav,0.317,44100,16,Mono,GboxMikeFozzy,https://opengameart.org/content/footsteps-0,CC0 1.0,03-footstep.ogg,Isolated recorded subway footstep
+SFX/Player/Player_Hurt.wav,0.229,44100,16,Mono,EZduzziteh,https://opengameart.org/content/hurt-sound-effects,CC0 1.0,hurt_01_0.mp3,Recorded pain grunt
+SFX/Player/Player_Death.wav,0.869,44100,16,Mono,EmoPreben / Lasse Bührmann,https://opengameart.org/content/pain-sounds-by-emopreben,CC0 1.0,Painsounds v2 - Track 3 - Huuurh.ogg,"Longer lowered pain vocal, slight echo"
+SFX/Player/Ammo_Pickup.wav,0.48,44100,16,Mono,WobbleBoxx Workshop,https://opengameart.org/content/level-up-power-up-coin-get-13-sounds,CC0 1.0,Coin01.aif,Short pickup chime
+SFX/Zombies/Zombie_IdleGroan.wav,1.642,44100,16,Mono,artisticdude,https://opengameart.org/content/zombies-sound-pack,CC0 1.0,zombie-16.wav,"Longer creature voice, lowered slightly"
+SFX/Zombies/Zombie_Attack.wav,0.635,44100,16,Mono,artisticdude,https://opengameart.org/content/zombies-sound-pack,CC0 1.0,zombie-10.wav,Short sharp creature vocal
+SFX/Zombies/Zombie_Hurt.wav,0.464,44100,16,Mono,artisticdude,https://opengameart.org/content/zombies-sound-pack,CC0 1.0,zombie-11.wav,Brief creature vocal
+SFX/Zombies/Zombie_Death.wav,2.039,44100,16,Mono,artisticdude,https://opengameart.org/content/zombies-sound-pack,CC0 1.0,zombie-17.wav,Longer lowered creature vocal with decay
+SFX/Boss/Bruiser_EntranceRoar.wav,4.1,44100,16,Mono,trazzz123,https://opengameart.org/content/cc0-deep-monster-roar,CC0 1.0,monster_roar.wav,Deep monster roar; trimmed
+SFX/Boss/Bruiser_Death.wav,1.798,44100,16,Mono,artisticdude,https://opengameart.org/content/zombies-sound-pack,CC0 1.0,zombie-18.wav,Distinct slowed creature death candidate
+SFX/Boss/Bruiser_HeavyFootsteps.wav,0.473,44100,16,Mono,GboxMikeFozzy; bart (OpenGameArt),https://opengameart.org/content/footsteps-0; https://opengameart.org/content/metal-clang-sounds,CC0 1.0,03-footstep.ogg; clang - Marker #3.wav,Lowered concrete step layered with short armor/metal foley
+SFX/Boss/Bruiser_GroundSmash.wav,1.25,44100,16,Mono,bart (OpenGameArt); GboxMikeFozzy,https://opengameart.org/content/metal-clang-sounds; https://opengameart.org/content/footsteps-0,CC0 1.0,clang - Marker #3.wav; 03-footstep.ogg,Pitched impact with layered footfall and room tail
+SFX/UI/Button_Click.wav,0.038,44100,16,Mono,Kenney,https://opengameart.org/content/ui-pack,CC0 1.0,click-b.ogg,Short UI click
+SFX/UI/Upgrade_Select.wav,0.161,44100,16,Mono,Kenney,https://opengameart.org/content/ui-pack,CC0 1.0,switch-a.ogg,Selection confirmation click
+SFX/UI/XP_LevelUp.wav,0.5,44100,16,Mono,WobbleBoxx Workshop,https://opengameart.org/content/level-up-power-up-coin-get-13-sounds,CC0 1.0,Rise02.aif,Ascending level-up cue
+SFX/UI/Game_Over.wav,0.568,44100,16,Mono,WobbleBoxx Workshop,https://opengameart.org/content/level-up-power-up-coin-get-13-sounds,CC0 1.0,Downer01.aif,Descending failure cue
+SFX/Environment/Industrial_Ambience_Loop.wav,24.1,44100,16,Mono,yd,https://opengameart.org/content/factory-ambiance,CC0 1.0,Factory.ogg 24–49s,Industrial-themed ambient track excerpt with crossfaded loop seam
+Music/MainMenu_Dread_Loop.wav,16.0,44100,16,Mono,Original ZombieShooter audio pack,,Original generated asset,MainMenu_Dread_Loop.wav,Restored unchanged from original audio pack

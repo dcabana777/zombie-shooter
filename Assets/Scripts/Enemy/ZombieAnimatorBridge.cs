@@ -1,18 +1,33 @@
+
 using UnityEngine;
 using UnityEngine.AI;
 
 /// <summary>
-/// Connects the functional Enemy root to the Animator on its visual child.
+/// Connects the functional Enemy root to the
+/// Animator and audio on its visual child.
 /// </summary>
 public class ZombieAnimatorBridge : MonoBehaviour
 {
     [SerializeField] private Animator animator;
     [SerializeField] private NavMeshAgent agent;
 
-    private static readonly int HasTargetHash = Animator.StringToHash("HasTarget");
-    private static readonly int SpeedHash = Animator.StringToHash("Speed");
-    private static readonly int AttackHash = Animator.StringToHash("Attack");
-    private static readonly int DieHash = Animator.StringToHash("Die");
+    // Audio integration
+    [SerializeField] private ZombieAudio zombieAudio;
+
+    private float nextFootstepTime;
+    private float nextIdleTime;
+
+    private static readonly int HasTargetHash =
+        Animator.StringToHash("HasTarget");
+
+    private static readonly int SpeedHash =
+        Animator.StringToHash("Speed");
+
+    private static readonly int AttackHash =
+        Animator.StringToHash("Attack");
+
+    private static readonly int DieHash =
+        Animator.StringToHash("Die");
 
     private bool dead;
 
@@ -23,6 +38,14 @@ public class ZombieAnimatorBridge : MonoBehaviour
 
         if (agent == null)
             agent = GetComponent<NavMeshAgent>();
+
+        if (zombieAudio == null && animator != null)
+            zombieAudio = animator.GetComponent<ZombieAudio>();
+
+        if (zombieAudio == null)
+            zombieAudio = GetComponentInChildren<ZombieAudio>(true);
+
+        nextIdleTime = Time.time + Random.Range(2f, 5f);
     }
 
     private void Update()
@@ -30,17 +53,54 @@ public class ZombieAnimatorBridge : MonoBehaviour
         if (animator == null || dead)
             return;
 
-        bool hasTarget = agent != null && agent.enabled && agent.isOnNavMesh;
-        float speed = hasTarget ? agent.velocity.magnitude : 0f;
+        bool hasTarget = agent != null &&
+                         agent.enabled &&
+                         agent.isOnNavMesh;
+
+        float speed = hasTarget ?
+            agent.velocity.magnitude : 0f;
 
         animator.SetBool(HasTargetHash, hasTarget);
         animator.SetFloat(SpeedHash, speed);
+
+        // Automatic zombie audio
+        if (zombieAudio == null)
+            return;
+
+        if (animator.GetCurrentAnimatorStateInfo(0).IsName("Attack"))
+            return;
+
+        if (speed > 0.1f)
+        {
+            if (Time.time >= nextFootstepTime)
+            {
+                zombieAudio.PlayFootstep();
+
+                nextFootstepTime = Time.time +
+                    (speed > 2f ? 0.4f : 0.8f);
+            }
+        }
+        else
+        {
+            if (Time.time >= nextIdleTime)
+            {
+                zombieAudio.PlayIdle();
+
+                nextIdleTime = Time.time +
+                    Random.Range(4f, 8f);
+            }
+        }
     }
 
     public void TriggerAttack()
     {
         if (animator != null && !dead)
+        {
             animator.SetTrigger(AttackHash);
+
+            if (zombieAudio != null)
+                zombieAudio.PlayAttack();
+        }
     }
 
     public void TriggerDeath()
@@ -52,5 +112,8 @@ public class ZombieAnimatorBridge : MonoBehaviour
 
         if (animator != null)
             animator.SetTrigger(DieHash);
+
+        if (zombieAudio != null)
+            zombieAudio.PlayDeath();
     }
 }

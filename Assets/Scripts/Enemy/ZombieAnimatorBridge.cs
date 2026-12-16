@@ -77,7 +77,10 @@ public class ZombieAnimatorBridge : MonoBehaviour
                 zombieAudio.PlayFootstep();
 
                 nextFootstepTime = Time.time +
-                    (speed > 2f ? 0.4f : 0.8f);
+                    (zombieAudio.UsesCrowdFootstepBudget
+    ? Mathf.Max(speed > 2f ? 0.4f : 0.8f, zombieAudio.CrowdFootstepDuration)
+        + Random.Range(0f, 0.12f)
+    : (speed > 2f ? 0.4f : 0.8f));
             }
         }
         else

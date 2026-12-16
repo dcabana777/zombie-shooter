@@ -1,0 +1,6 @@
+Runner footsteps audition
+Concrete: ralph.whitehead, Footsteps Running On Concrete Floor Fast Pace.wav, https://freesound.org/people/ralph.whitehead/sounds/565708/
+Sneakers: OwlStorm (Ashe Kirk / Owlish Media), Running Shoes (2), https://freesound.org/people/OwlStorm/sounds/151227/
+Both CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+All files: contiguous excerpts from public high-quality MP3 previews (not original lossless recordings), converted to mono 44.1 kHz 16-bit PCM WAV with boundary fades, mild high-pass filter and peak leveling; no artificially spaced footsteps or speed changes.
+Preview files contain multiple steps for audition only. The short Runner files contain two naturally timed steps. Use only after adjusting the per-clip trigger interval to at least clip length.

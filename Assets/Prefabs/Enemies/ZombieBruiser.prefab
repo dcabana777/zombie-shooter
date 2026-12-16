@@ -187,6 +187,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ZombieAudio
   idleSound: {fileID: 8300000, guid: 8c79a2854d60c5847b16e1e92ed8d9c3, type: 3}
   attackSound: {fileID: 8300000, guid: d0f76490cda671245b7fc171955d12e0, type: 3}
-  hurtSound: {fileID: 0}
+  hurtSound: {fileID: 8300000, guid: 8ed5937bdf60a6744925249e57e66363, type: 3}
   deathSound: {fileID: 8300000, guid: 6414685fb3a9a0a488f68229bc293eab, type: 3}
   footstepSound: {fileID: 8300000, guid: 923974e503514d54c99f6770c3644901, type: 3}

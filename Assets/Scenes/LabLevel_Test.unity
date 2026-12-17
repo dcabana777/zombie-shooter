@@ -5331,63 +5331,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 281711607}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1001 &286003465
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 6245869540383612236, guid: 015d3cf47dc7b72448c039545da983a0, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6245869540383612236, guid: 015d3cf47dc7b72448c039545da983a0, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6245869540383612236, guid: 015d3cf47dc7b72448c039545da983a0, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6245869540383612236, guid: 015d3cf47dc7b72448c039545da983a0, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6245869540383612236, guid: 015d3cf47dc7b72448c039545da983a0, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6245869540383612236, guid: 015d3cf47dc7b72448c039545da983a0, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6245869540383612236, guid: 015d3cf47dc7b72448c039545da983a0, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6245869540383612236, guid: 015d3cf47dc7b72448c039545da983a0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6245869540383612236, guid: 015d3cf47dc7b72448c039545da983a0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6245869540383612236, guid: 015d3cf47dc7b72448c039545da983a0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6766123999514527734, guid: 015d3cf47dc7b72448c039545da983a0, type: 3}
-      propertyPath: m_Name
-      value: ZombieRunner
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 015d3cf47dc7b72448c039545da983a0, type: 3}
 --- !u!1001 &296360575
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33630,7 +33573,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 1047416185}
   - {fileID: 428570793}
-  - {fileID: 286003465}
   - {fileID: 88939995}
   - {fileID: 1258822678}
   - {fileID: 2142490203}

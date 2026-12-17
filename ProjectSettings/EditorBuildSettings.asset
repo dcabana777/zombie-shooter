@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Arena.unity
     guid: 5c30340a6f8f3ed48af0d76ed7bece55
+  - enabled: 1
+    path: Assets/Scenes/LabPlayable.unity
+    guid: 1a0ff036280901148a2634f409bea02e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

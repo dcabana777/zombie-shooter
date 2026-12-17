@@ -17,10 +17,12 @@ public class Bullet : MonoBehaviour
 
     private readonly HashSet<ZombieHealth> hitEnemies = new();
     private Rigidbody rb;
+    private Collider bulletCollider;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        bulletCollider = GetComponent<Collider>();
     }
 
     private void Start()
@@ -38,6 +40,9 @@ public class Bullet : MonoBehaviour
     {
         maxEnemiesHit = Mathf.Max(1, totalEnemiesHit);
         isPiercing = maxEnemiesHit > 1;
+
+        if (bulletCollider != null)
+            bulletCollider.isTrigger = isPiercing;
     }
 
     private void OnCollisionEnter(Collision collision)

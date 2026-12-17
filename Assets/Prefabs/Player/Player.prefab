@@ -2322,7 +2322,7 @@ MonoBehaviour:
   firstSpecialUpgradeLevel: 10
   specialUpgradeLevelInterval: 5
   shotgunUnlockAfterFills: 3
-  sniperUnlockAfterFills: 6
+  sniperUnlockAfterFills: 5
   playerHealth: {fileID: 3058589467885084755}
   playerShoot: {fileID: 3831831195303824945}
 --- !u!1 &6659900027082935187

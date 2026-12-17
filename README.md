@@ -49,11 +49,31 @@ Players progress between maps by defeating bosses. Player progression is carried
 ## 5. Team Members and Contributions
 
 ### Joaquin — Player and Weapons
-- Player movement and aiming.
-- Camera functionality.
-- Shooting and weapon mechanics.
-- Ammunition and reloading.
-- Weapon prefabs.
+- Player Mechanics
+  - Implemented WASD movement and mouse-based aiming.
+  - Developed a smooth top-down camera-follow system.
+  - created a reusable player prefab for integration into the main game.
+- Weapon System
+  - Developed three unique weapons: automatic rifle, shotgun, and piercing rifle.
+  - Implemented weapon switching, fire rates, shotgun pellet spread, and projectile piercing.
+  - Developed magazine capacity, reserve ammunition, and reloading mechanics.
+  - Implemented ammunition pickups and a configurable enemy loot-drop system.
+  - Created reusable weapon and projectile prefabs.
+- First-Person Perspective
+  - Implemented real-time switching between top-down and first-person perspectives.
+  - Developed first-person mouse controls and camera positioning.
+  - Implemented aiming down sights (ADS) with adjustable sensitivity and zoom.
+  - Created dynamic, weapon-specific crosshairs and a sniper scope overlay.
+- Main character Model and Animations
+  - Integrated 3D character and weapon models.
+  - Implemented idle and running animations using Unity's Animator.
+  - Configured upper-body animation masking for consistent weapon handling while moving.
+  - Implemented inverse kinematics (IK) for realistic hand positioning and weapon attachment.
+- Visual effects and polish
+  - Created bullet tracer effects using Unity's Trail Renderer.
+  - Developed muzzle flash effects using Unity's Particle System.
+  - Improved projectile accuracy and weapon alignment across both camera perspectives.
+  - Tested player and weapon functionality alongside the team's enemy and environment systems.
 
 ### Isaiah Cortez — Zombie AI and Spawning
 - Zombie artificial intelligence.

@@ -1,108 +1,110 @@
-# ZombieShooter — Halfway Project Review
 
-**Project:** Group 3D Game Project  
-**Game:** ZombieShooter  
-**Development Platform:** Unity 6.5  
-**Repository:** https://github.com/dcabana777/zombie-shooter
+# Dead Perspective — ZombieShooter
 
-## 1. Current Game Description
+## CS 583 — Final Group Game Project
+**Institution:** San Diego State University  
+**Semester:** Fall 2026  
+**Game Engine:** Unity 6.5 (6000.5.9f1)
 
-ZombieShooter is a 3D zombie survival shooter currently being developed in Unity. The intended gameplay involves controlling a player character, using weapons to defend against zombies, and surviving encounters in a playable arena.
+## 1. Game Description
 
-The team is developing the game through separate systems, including player controls and weapons, zombie AI, zombie models and animations, map design, and user interface integration.
+Dead Perspective is a 3D top-down zombie survival shooter developed in Unity. Players fight increasingly challenging zombies, earn experience, unlock weapons, select upgrades, and defeat bosses to progress between different environments.
 
-## 2. Team Members and Responsibilities
+The project combines player combat, enemy artificial intelligence, character animation, environment design, audio, and user interface systems.
 
-| **Team Member** | **Assigned Role** |
+## 2. Gameplay Features
+
+- Player movement, aiming, shooting, and reloading.
+- Automatic rifle, shotgun, and sniper rifle.
+- Multiple zombie types with different combat behaviors.
+- Zombie navigation, chasing, attacks, and spawning.
+- Boss encounters and map progression.
+- Experience points and player upgrades.
+- Health and ammunition management.
+- Animated zombie characters.
+- Background music, environmental audio, and sound effects.
+- Main menu, options menu, pause menu, and game-over screen.
+
+## 3. Playable Maps
+
+| Map | Description |
 |---|---|
-| Joaquin | Player movement, aiming, shooting, and weapon prefabs |
-| Isaiah | Zombie AI, player detection, chasing, attacks, and spawning |
-| Esteban Naranjo | Zombie models, materials, textures, and animations |
-| Matthew | Map design, environment assets, lighting, and obstacles |
-| Deryn Cabana | UI, menus, health systems, gameplay integration, and game state |
+| Industrial | An industrial environment with buildings, obstacles, and open combat areas. |
+| Arena | An arena designed for zombie survival encounters. |
+| The Lab | A laboratory environment with interconnected rooms and corridors. |
 
-## 3. Current Development Progress
+Players progress between maps by defeating bosses. Player progression is carried across map transitions.
 
-### Role 1 — Player & Weapons: Joaquin
+## 4. Game Controls
 
-**Completed:**
-- Implemented player movement and camera functionality.
-- Added WASD movement.
-- Added top-down camera following.
-- Created a separate PlayerTest scene for development and testing.
-- Tested player movement and camera behavior.
+| Input | Action |
+|---|---|
+| W, A, S, D | Move |
+| Mouse | Aim |
+| Left Mouse Button | Shoot |
+| R | Reload |
+| 1, 2, 3 | Switch between unlocked weapons |
+| Escape | Pause or resume the game |
 
-**Next Steps:**
-- Implement mouse aiming and shooting.
-- Develop weapon mechanics, ammunition, and reloading.
-- Create functional player and weapon prefabs.
-### Role 2 — Zombie AI & Spawning: Isaiah Cortez
+## 5. Team Members and Contributions
 
-**Completed:**
-- Created a basic zombie prefab.
-- Added a test obstacle to evaluate AI navigation.
-- Implemented basic player tracking.
-- Demonstrated that the zombie can find a path around an object.
+### Joaquin — Player and Weapons
+- Player movement and aiming.
+- Camera functionality.
+- Shooting and weapon mechanics.
+- Ammunition and reloading.
+- Weapon prefabs.
 
-**Next Steps:**
-- Create zombie spawn points.
-- Develop timed spawning or wave-based spawning.
-- Connect the zombie spawning system to the gameplay scene.
-### Role 3 — Zombie Models & Animation: Esteban Naranjo
+### Isaiah Cortez — Zombie AI and Spawning
+- Zombie artificial intelligence.
+- Player detection and chasing.
+- Enemy navigation and attacks.
+- Zombie spawning and enemy behaviors.
 
-- Created and textured a reusable 3D ZombieRunner character.
-- Imported and configured Humanoid animations.
-- Developed and tested Idle, Walk, Run, Attack, and Death animations.
-- Created and configured the Animator Controller.
-- Implemented additional local prototype functionality for player detection, chasing, automatic attacks, and zombie health.
-- Tested damage handling and death after two simulated 50-damage hits.
-- Pushed the completed animation system to the team's GitHub feature branch.
+### Esteban Naranjo — Zombie Models, Animation, and Audio
+- Zombie character models, materials, and textures.
+- Humanoid animation configuration.
+- Idle, walking, running, attack, and death animations.
+- Animator Controller development.
+- Zombie sound effects and footsteps.
+- Music and gameplay audio contributions.
+- Audio mixer routing and volume balancing.
+- Initial playable laboratory integration prototype.
+- Gameplay testing and troubleshooting.
 
-### Role 4 — Map & Environment: Matthew
+### Matthew — Map and Environment
+- Environment design and development.
+- Industrial and laboratory environment assets.
+- Map layout, materials, and obstacles.
 
-- Researched free Unity assets that could be used to develop the game's environment.
-- Reported limited implementation time due to competing coursework deadlines.
-- Map implementation remains to be confirmed.
+### Deryn Cabana — UI, Menus, and Integration
+- Main menu and options menu.
+- Gameplay user interface.
+- Player health and progression systems.
+- Upgrade and game-state management.
+- Final laboratory integration and map progression.
+- Integration of gameplay systems and final improvements.
 
-### Role 5 — UI, Menus & Integration: Deryn Cabana
+## 6. How to Run the Game
 
-**Current Contributions:**
-- Helped establish the shared Unity project and development setup.
-- Working on integrating the independently developed game systems.
-- Coordinating how the different components connect within the complete game.
+1. Clone or download the GitHub repository.
+2. Open the project through Unity Hub.
+3. Use Unity version 6000.5.9f1.
+4. Allow Unity to import the project assets.
+5. Open Assets/Scenes/TitleScreen.unity.
+6. Enter Play Mode and select Play from the main menu.
 
-**Next Steps:**
-- Continue integrating player, weapon, zombie, and environment systems.
-- Develop and connect the UI, menus, and game-state functionality.
-- Support health and damage integration.
-- Test the combined gameplay scene and resolve integration issues.
+## 7. Development and Collaboration
 
-## 4. Current Gameplay Demonstration
+The team used GitHub feature branches, commits, pull requests, and merges to develop and integrate individual contributions into the main project.
 
-The ZombieRunner test scene provides a demonstration of an animated enemy detecting and chasing a test target, performing automatic attack animations, and responding to simulated damage.
+## 8. Future Improvements
 
-The team will determine which additional gameplay systems are ready to demonstrate and whether to present the project live in Unity or through a recorded video.
+- Additional maps, weapons, and enemy variations.
+- Further gameplay and difficulty balancing.
+- Animation and audio refinement.
+- Performance optimization and additional playtesting.
 
-## 5. GitHub Repository and Development
+## 9. Conclusion
 
-The team is using a shared GitHub repository and individual feature branches for development.
-
-The ZombieRunner animation system has been pushed to a feature branch. Additional gameplay prototypes are still being developed and tested locally.
-
-The README requirements and contribution history must be verified before submission.
-
-## 6. Remaining Development Work
-
-- Complete and integrate player and weapon systems.
-- Finish zombie AI, spawning, and navigation.
-- Build the playable map and environment.
-- Integrate health, damage, and gameplay systems.
-- Complete UI and menus.
-- Test the combined gameplay scene.
-- Verify the README, code contributions, and demonstration materials.
-
-## 7. Conclusion
-
-ZombieShooter has established its core development roles and begun implementing systems for a 3D zombie survival game. The ZombieRunner prototype demonstrates progress in enemy modeling, animation, and basic gameplay behavior.
-
-The next phase focuses on combining the team's independently developed features into a functioning gameplay scene and completing the remaining systems.
+Dead Perspective demonstrates the integration of multiple game development systems into a playable 3D zombie survival experience. The final project combines the individual contributions of all five team members.

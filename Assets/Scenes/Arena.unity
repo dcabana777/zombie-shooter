@@ -3328,9 +3328,9 @@ MonoBehaviour:
   musicSource: {fileID: 0}
   ambienceSource: {fileID: 0}
   sfxSource: {fileID: 0}
-  musicMixerGroup: {fileID: 0}
-  environmentMixerGroup: {fileID: 0}
-  sfxMixerGroup: {fileID: 0}
+  musicMixerGroup: {fileID: 7718874501485822222, guid: 83921789464ca0a4eabcbcb642535e5a, type: 2}
+  environmentMixerGroup: {fileID: -2167490153597538272, guid: 83921789464ca0a4eabcbcb642535e5a, type: 2}
+  sfxMixerGroup: {fileID: 24300002, guid: 83921789464ca0a4eabcbcb642535e5a, type: 2}
   mainMenuMusic: {fileID: 0}
   survivalMusic: {fileID: 8300000, guid: 1a779f8006423b64798df8e11eb39808, type: 3}
   bossMusic: {fileID: 8300000, guid: 620840cbe4e09e14eb08279aafa36978, type: 3}

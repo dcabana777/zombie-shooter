@@ -23,6 +23,7 @@ public class GameMenuController : MonoBehaviour
     [SerializeField] private PlayerShoot playerShoot;
     [SerializeField] private FirstPersonController firstPersonController;
     [SerializeField] private UpgradeMenuController upgradeMenuController;
+    [SerializeField] private OptionsMenuController optionsMenuController;
 
     private bool isPaused;
     private bool isGameOver;
@@ -46,6 +47,8 @@ public class GameMenuController : MonoBehaviour
 
         if (upgradeMenuController == null)
             upgradeMenuController = FindAnyObjectByType<UpgradeMenuController>();
+        if (optionsMenuController == null)
+            optionsMenuController = FindAnyObjectByType<OptionsMenuController>();
 
         if (pausePanel != null) pausePanel.SetActive(false);
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
@@ -61,6 +64,14 @@ public class GameMenuController : MonoBehaviour
 
         if (upgradeMenuController != null && upgradeMenuController.IsOpen)
             return;
+
+        if (optionsMenuController != null && optionsMenuController.IsOpen)
+        {
+            if (Keyboard.current.escapeKey.wasPressedThisFrame)
+                optionsMenuController.CloseOptions();
+
+            return;
+        }
 
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {

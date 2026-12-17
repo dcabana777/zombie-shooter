@@ -11,6 +11,8 @@ public class OptionsMenuController : MonoBehaviour
 {
     public const string MasterVolumePlayerPrefsKey = "MasterVolume";
 
+    public bool IsOpen => optionsPanel != null && optionsPanel.activeSelf;
+
     [Header("UI")]
     [SerializeField] private GameObject optionsPanel;
     [SerializeField] private Slider volumeSlider;

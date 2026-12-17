@@ -47,4 +47,5 @@ MonoBehaviour:
   mapSceneNames:
   - Industrial
   - Arena
+  - TheLab
   logMapChoices: 1

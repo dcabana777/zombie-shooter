@@ -80,6 +80,8 @@ Players progress between maps by defeating bosses. Player progression is carried
 - Player detection and chasing.
 - Enemy navigation and attacks.
 - Zombie spawning and enemy behaviors.
+- Industrial Map environment and assets
+- Arena Layout design
 
 ### Esteban Naranjo — Zombie Models, Animation, and Audio
 - Zombie character models, materials, and textures.
@@ -94,7 +96,7 @@ Players progress between maps by defeating bosses. Player progression is carried
 
 ### Matthew — Map and Environment
 - Environment design and development.
-- Industrial and laboratory environment assets.
+- laboratory environment assets.
 - Map layout, materials, and obstacles.
 
 ### Deryn Cabana — UI, Menus, and Integration
